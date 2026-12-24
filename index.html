@@ -1251,8 +1251,7 @@
     function renderNavigation() {
       const items = NAV_ITEMS.filter((n) => n.visible());
       const apptBadge = STATE.tasks.filter(isTaskOverdue).length;
-      const badgeFor = (id) => (id === 'appointments' && apptBadge)
-        ? `<span class="min-w-6 h-6 px-1.5 rounded-full bg-rose-600 text-white text-xs font-black flex items-center justify-center">${apptBadge}</span>` : '';
+      const badgeFor = (id) => { const count = id === 'appointments' ? apptBadge : id === 'inquiries' ? (STATE.newInquiryCount || 0) : 0; return count ? `<span class="min-w-6 h-6 px-1.5 rounded-full bg-rose-600 text-white text-xs font-black flex items-center justify-center">${count}</span>` : ''; };
       const buildHtml = (isMobile) => items.map((n) => {
         const active = STATE.activeTab === n.id;
         return `
@@ -4221,13 +4220,56 @@
       main.innerHTML = '<div class="bg-white rounded-3xl p-6"><h2 class="font-black text-xl">طلبات العملاء</h2><p class="mt-2">جاري تحميل الطلبات...</p></div>';
       const { data, error } = await sb.from('client_inquiries').select('*').order('created_at', { ascending: false });
       if (STATE.activeTab !== 'inquiries') return;
+      if (!error) { STATE.newInquiryCount = data.filter(x => (x.status || 'new') === 'new').length; renderNavigation(); }
       const escapeText = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       const link = location.href.split('#')[0].split('?')[0] + '?client=1';
       main.innerHTML = `<div class="bg-white rounded-3xl p-6 space-y-5"><h2 class="font-black text-xl">طلبات العملاء</h2><p>رابط الاستبيان: <a class="text-blue-700 underline break-all" href="${escapeText(link)}" target="_blank" rel="noopener">${escapeText(link)}</a></p>${error ? '<p>تعذر تحميل الطلبات. حاول التحديث.</p>' : !data.length ? '<p>لا توجد طلبات حتى الآن.</p>' : data.map(x => `<article class="border rounded-2xl p-4 space-y-2"><strong>${escapeText(x.name)}</strong><p>الهاتف: ${escapeText(x.phone)}</p><p>نوع المشروع: ${escapeText(x.project_type)} — ${escapeText(x.location)}</p><p>الميزانية المبدئية: ${x.budget == null ? 'غير محددة' : escapeText(x.budget) + ' ج.م'}</p><p style="white-space:pre-wrap">${escapeText(x.details)}</p><small>${escapeText(new Date(x.created_at).toLocaleString('ar-EG'))}</small></article>`).join('')}</div>`;
+      if (!error && data?.length) {
+        const labels = { new: 'جديد', contacted: 'تم التواصل', in_progress: 'قيد المتابعة', closed: 'مغلق' };
+        const controls = document.createElement('div'); controls.className = 'flex flex-wrap gap-3';
+        const search = document.createElement('input'); search.placeholder = 'ابحث بالاسم أو الهاتف أو تفاصيل المشروع'; search.className = 'border rounded-xl p-3 flex-1';
+        const filter = document.createElement('select'); filter.className = 'border rounded-xl p-3'; filter.add(new Option('كل الحالات', '')); Object.entries(labels).forEach(([k,v]) => filter.add(new Option(v,k)));
+        controls.append(search, filter); main.querySelector('h2').after(controls);
+        const applyFilter = () => main.querySelectorAll('article').forEach((card, i) => { const row = data[i]; const query = search.value.trim().toLowerCase(); card.hidden = !(Object.values(row).some(v => String(v ?? '').toLowerCase().includes(query)) && (!filter.value || filter.value === (row.status || 'new'))); });
+        search.addEventListener('input', applyFilter); filter.addEventListener('change', applyFilter);
+        main.querySelectorAll('article').forEach((card, i) => {
+          const row = data[i], actions = document.createElement('div');
+          actions.className = 'flex flex-wrap items-center gap-3 pt-3';
+          const phone = String(row.phone || '').replace(/[^0-9+]/g, '');
+          if (phone) { const call = document.createElement('a'); call.href = 'tel:' + phone; call.textContent = 'اتصال'; call.className = 'px-4 py-2 rounded-full bg-black text-white font-bold'; actions.append(call); }
+          const digits = phone.replace(/\D/g, '');
+          const wa = digits.startsWith('0') ? '2' + digits : digits;
+          if (wa) { const whatsapp = document.createElement('a'); whatsapp.href = 'https://wa.me/' + wa; whatsapp.target = '_blank'; whatsapp.rel = 'noopener noreferrer'; whatsapp.textContent = 'واتساب'; whatsapp.className = 'px-4 py-2 rounded-full bg-green-700 text-white font-bold'; actions.append(whatsapp); }
+          const label = document.createElement('label'); label.textContent = 'حالة الطلب '; const select = document.createElement('select'); select.className = 'border rounded-lg p-2';
+          Object.entries(labels).forEach(([value, text]) => { const option = document.createElement('option'); option.value = value; option.textContent = text; option.selected = value === (row.status || 'new'); select.append(option); });
+          select.addEventListener('change', async () => { select.disabled = true; const { error: updateError } = await sb.from('client_inquiries').update({ status: select.value }).eq('id', row.id); select.disabled = false; if (updateError) { select.value = row.status || 'new'; showToast('تعذر تحديث حالة الطلب', 'error'); } else { row.status = select.value; STATE.newInquiryCount = data.filter(x => (x.status || 'new') === 'new').length; renderNavigation(); applyFilter(); showToast('تم تحديث حالة الطلب'); } });
+          label.append(select); actions.append(label); card.append(actions);
+          const notesLabel = document.createElement('label'); notesLabel.className = 'block pt-3 font-bold'; notesLabel.textContent = 'ملاحظات داخلية';
+          const notes = document.createElement('textarea'); notes.className = 'block w-full border rounded-xl p-3 mt-2'; notes.maxLength = 4000; notes.rows = 2; notes.value = row.internal_notes || ''; notes.placeholder = 'أضف ملاحظات للمتابعة';
+          const save = document.createElement('button'); save.type = 'button'; save.className = 'mt-2 px-4 py-2 rounded-full bg-gray-100 font-bold'; save.textContent = 'حفظ الملاحظات';
+          save.addEventListener('click', async () => { save.disabled = true; const { error: e } = await sb.from('client_inquiries').update({ internal_notes: notes.value }).eq('id', row.id); save.disabled = false; if (e) showToast('تعذر حفظ الملاحظات', 'error'); else { row.internal_notes = notes.value; showToast('تم حفظ الملاحظات'); } });
+          notesLabel.append(notes, save); card.append(notesLabel);
+        });
+      }
     }
 
     if (new URLSearchParams(location.search).get('client') === '1') {
       document.body.innerHTML = `<main dir="rtl" style="max-width:640px;margin:40px auto;padding:24px;font-family:Arial,sans-serif"><h1>احكيلنا عن مشروعك</h1><p>املأ البيانات وسيتواصل معك فريق Steel Studio.</p><form id="client-inquiry-form" style="display:grid;gap:14px"><label>الاسم <input required name="name" minlength="2" maxlength="120"></label><label>رقم الهاتف <input required name="phone" type="tel" minlength="5" maxlength="40"></label><label>نوع المشروع <input required name="project_type" minlength="2" maxlength="120" placeholder="شقة، فيلا، مكتب..."></label><label>مكان المشروع <input required name="location" minlength="2" maxlength="200"></label><label>تفاصيل المشروع واحتياجاتك <textarea required name="details" minlength="5" maxlength="4000" rows="5"></textarea></label><label>الميزانية المبدئية بالجنيه (اختياري) <input name="budget" type="number" min="0" max="999999999999"></label><button type="submit">إرسال الطلب</button><p id="client-inquiry-status" role="status"></p></form></main><style>#client-inquiry-form input,#client-inquiry-form textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border:1px solid #ccc;border-radius:10px}#client-inquiry-form button{background:#111;color:white;border:0;border-radius:10px;padding:14px;font-weight:bold;cursor:pointer}</style>`;
+      document.body.insertAdjacentHTML('beforeend', `<style>body{background:#f5f5f1!important;color:#20231f}body>main{background:#fff;max-width:720px!important;margin:36px auto!important;padding:clamp(24px,5vw,48px)!important;border:1px solid #e7e8e1;border-radius:24px;box-shadow:0 20px 70px #1111110b}body>main:before{content:'STEEL STUDIO  /  بداية مشروعك';display:block;font-weight:800;color:#66746c;font-size:12px;letter-spacing:.04em;margin-bottom:28px}body>main h1{font-size:clamp(28px,5vw,40px);font-weight:900;margin:0 0 10px}body>main>p{color:#68726c;line-height:1.8;margin-bottom:28px}#client-inquiry-form{gap:20px!important}#client-inquiry-form label{font-weight:700;font-size:14px;color:#313a35}#client-inquiry-form input,#client-inquiry-form textarea{margin-top:8px;border:1px solid #dce1dc;border-radius:12px;background:#fafbf9;padding:14px;font:inherit}#client-inquiry-form input:focus,#client-inquiry-form textarea:focus{outline:2px solid #78988a;outline-offset:2px}#client-inquiry-form button{background:#223a30;border-radius:12px;padding:16px;font-size:15px}#client-inquiry-form button:disabled{opacity:.6}#client-inquiry-status{min-height:1.5em;color:#285c43;font-weight:bold}@media(max-width:600px){body>main{margin:12px!important;border-radius:18px}}</style>`);
+      document.querySelector('[name="name"]').placeholder = 'اسمك الكامل';
+      document.querySelector('[name="phone"]').placeholder = 'رقم للتواصل معاك';
+      document.querySelector('[name="location"]').placeholder = 'المدينة أو المنطقة';
+      document.querySelector('[name="details"]').placeholder = 'احكيلنا عن المساحة والخدمات اللي محتاجها وأي تفاصيل مهمة';
+      document.querySelector('[name="details"]').maxLength = 2800;
+      const typeInput = document.querySelector('[name="project_type"]'); typeInput.setAttribute('list', 'client-project-types');
+      typeInput.insertAdjacentHTML('afterend', '<datalist id="client-project-types"><option value="شقة"><option value="فيلا"><option value="مكتب"><option value="محل تجاري"><option value="مطعم أو كافيه"><option value="أخرى"></datalist>');
+      const extraLabel = document.createElement('label'); extraLabel.textContent = 'تفاصيل إضافية حسب المشروع (اختياري)';
+      const extra = document.createElement('textarea'); extra.rows = 2; extra.maxLength = 400; extra.placeholder = 'مثل المساحة أو المدة المتوقعة'; extraLabel.append(extra); typeInput.closest('label').after(extraLabel);
+      const projectFields = document.createElement('section'); projectFields.className = 'project-extra-fields';
+      projectFields.innerHTML = `<h2>تفاصيل تساعدنا نفهم مشروعك</h2><p>كل البيانات دي اختيارية، وتقدر تسيب أي خانة مش متأكد منها.</p><label>المساحة التقريبية بالمتر المربع<input type="number" name="project_area" min="0" max="1000000" step="0.01" placeholder="مثال: 150"></label><label>حالة المكان الحالية<select name="property_state"><option value="">اختار الحالة</option><option>على الطوب</option><option>نصف تشطيب</option><option>مشطب ويحتاج تجديد</option><option>أرض أو مشروع جديد</option><option>غير متأكد</option></select></label><label>الخدمة المطلوبة<select name="service_needed"><option value="">اختار الخدمة</option><option>تصميم فقط</option><option>تنفيذ فقط</option><option>تصميم وتنفيذ</option><option>استشارة</option><option>غير متأكد</option></select></label><label>مستوى التشطيب المطلوب<select name="finish_level"><option value="">اختار المستوى</option><option>اقتصادي</option><option>متوسط</option><option>فاخر</option><option>غير متأكد</option></select></label><label>إمتى حابب تبدأ؟<select name="start_time"><option value="">اختار الموعد التقريبي</option><option>في أقرب وقت</option><option>خلال شهر</option><option>خلال 1 إلى 3 شهور</option><option>بعد أكثر من 3 شهور</option><option>لسه بحدد</option></select></label>`;
+      extraLabel.after(projectFields);
+      document.body.insertAdjacentHTML('beforeend', '<style>.project-extra-fields{display:grid;gap:18px;background:#f6f8f5;border:1px solid #e0e6e0;border-radius:16px;padding:20px}.project-extra-fields h2{font-size:18px;font-weight:800}.project-extra-fields p{color:#68726c;font-size:13px;line-height:1.7}.project-extra-fields select{display:block;width:100%;margin-top:8px;border:1px solid #dce1dc;border-radius:12px;background:#fff;padding:14px;font:inherit;color:#313a35}</style>');
+      typeInput.addEventListener('input', () => { const t = typeInput.value; extra.placeholder = /شقة|فيلا/.test(t) ? 'كم عدد الغرف؟ وهل تحتاج تصميمًا أم تنفيذًا؟' : /محل|مطعم|كافيه|مكتب/.test(t) ? 'ما طبيعة النشاط والمساحة وموعد الافتتاح المتوقع؟' : 'مثل المساحة أو المدة المتوقعة'; });
       document.getElementById('client-inquiry-form').addEventListener('submit', async (event) => {
         event.preventDefault();
         const form = event.currentTarget, button = form.querySelector('button'), status = document.getElementById('client-inquiry-status');
@@ -4235,7 +4277,9 @@
         button.disabled = true; status.textContent = 'جاري إرسال الطلب...';
         try {
           if (!sb) throw new Error('الاتصال غير متاح');
-          const { error } = await sb.from('client_inquiries').insert({ name: values.get('name').trim(), phone: values.get('phone').trim(), project_type: values.get('project_type').trim(), location: values.get('location').trim(), details: values.get('details').trim(), budget: values.get('budget') === '' ? null : Number(values.get('budget')) });
+          const answers = [['المساحة بالمتر المربع', values.get('project_area')], ['حالة المكان', values.get('property_state')], ['الخدمة المطلوبة', values.get('service_needed')], ['مستوى التشطيب', values.get('finish_level')], ['موعد البدء', values.get('start_time')]].filter(([, value]) => value !== null && String(value).trim() !== '').map(([label, value]) => `${label}: ${value}`);
+          const details = values.get('details').trim() + (extra.value.trim() ? '\n\nتفاصيل إضافية: ' + extra.value.trim() : '') + (answers.length ? '\n\n' + answers.join('\n') : '');
+          const { error } = await sb.from('client_inquiries').insert({ name: values.get('name').trim(), phone: values.get('phone').trim(), project_type: values.get('project_type').trim(), location: values.get('location').trim(), details, budget: values.get('budget') === '' ? null : Number(values.get('budget')) });
           if (error) throw error;
           form.reset(); status.textContent = 'تم إرسال طلبك بنجاح، سنتواصل معك قريبًا.';
         } catch (_) { status.textContent = 'تعذر إرسال الطلب. تأكد من الإنترنت وحاول مرة أخرى.'; }
@@ -4246,6 +4290,7 @@
     async function refreshAllData() {
       if (!sb || !STATE.session?.user) return;
       try {
+        if (STATE.session.user.id === '04408dcb-d9b6-4c51-9ee0-d4a5bec202f7') { const { count, error } = await sb.from('client_inquiries').select('id', { count: 'exact', head: true }).eq('status', 'new'); if (!error) STATE.newInquiryCount = count || 0; }
         const [
           profRes, projRes, itemsRes, txRes, payRes, expRes,
           workRes, assignRes, evalRes, repRes, matRes, taskRes, chkRes, fileRes, noteRes, wdRes
