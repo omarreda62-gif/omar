@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#C7DBEA" />
+  <meta name="theme-color" content="#F7F0E3" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -88,6 +88,373 @@
       body.client-statement-mode #client-statement-print {
         display: block !important;
       }
+    }
+
+    /* ===== هوية Bauhaus: طبقة شكل فقط، لا تغيّر أي وظيفة ===== */
+    :root {
+      --bauhaus-ink: #111111;
+      --bauhaus-paper: #F7F0E3;
+      --bauhaus-red: #E3312D;
+      --bauhaus-yellow: #FFC62F;
+      --bauhaus-blue: #075EAB;
+      --bauhaus-teal: #36A5A7;
+    }
+    body {
+      background-color: var(--bauhaus-paper);
+      background-image:
+        radial-gradient(circle at 94% 8%, var(--bauhaus-yellow) 0 26px, transparent 27px),
+        linear-gradient(90deg, transparent 0 74%, rgba(7,94,171,.09) 74% 75%, transparent 75%);
+      color: var(--bauhaus-ink);
+    }
+    ::-webkit-scrollbar-track { background: var(--bauhaus-paper); }
+    ::-webkit-scrollbar-thumb { background: var(--bauhaus-red); border-radius: 0; }
+    :focus-visible { outline-color: var(--bauhaus-red); outline-offset: 3px; }
+    #boot-screen, #login-screen { background-color: var(--bauhaus-paper) !important; }
+    #boot-screen { background-image: linear-gradient(135deg, transparent 0 63%, var(--bauhaus-blue) 63% 100%); }
+    #app-shell aside, #mobile-drawer > div.relative {
+      background-color: var(--bauhaus-ink) !important;
+      border-left: 7px solid var(--bauhaus-red);
+      box-shadow: none !important;
+    }
+    #app-shell aside > div:first-child, #mobile-drawer > div.relative > div:first-child {
+      position: relative;
+      border-bottom: 3px solid var(--bauhaus-yellow) !important;
+    }
+    #app-shell aside > div:first-child::after {
+      content: '';
+      position: absolute;
+      width: 48px; height: 48px;
+      left: 18px; bottom: -25px;
+      background: var(--bauhaus-blue);
+      border: 3px solid var(--bauhaus-ink);
+    }
+    header {
+      background: var(--bauhaus-paper) !important;
+      border-bottom: 3px solid var(--bauhaus-ink);
+      box-shadow: 0 4px 0 var(--bauhaus-yellow);
+    }
+    #main-content { position: relative; }
+    #main-content::before {
+      content: '';
+      position: fixed;
+      width: 180px; height: 180px;
+      left: -95px; bottom: -95px;
+      border-radius: 50%;
+      background: var(--bauhaus-red);
+      opacity: .16;
+      pointer-events: none;
+      z-index: -1;
+    }
+    #main-content [class*="bg-[#FFFFFF]"], #modal-box, #login-screen > div {
+      background-color: #FFFDF6 !important;
+      border-color: var(--bauhaus-ink) !important;
+      border-width: 2px !important;
+      box-shadow: 5px 5px 0 var(--bauhaus-ink) !important;
+    }
+    #main-content [class*="rounded-3xl"], #modal-box, #login-screen > div,
+    #main-content [class*="rounded-full"], #bottom-nav, button[class], a[class*="rounded"] {
+      border-radius: 2px !important;
+    }
+    #main-content input, #main-content select, #main-content textarea,
+    #login-screen input, #modal-box input, #modal-box select, #modal-box textarea {
+      background: #FFFDF6 !important;
+      border: 2px solid var(--bauhaus-ink) !important;
+      border-radius: 0 !important;
+      box-shadow: inset 4px 0 0 var(--bauhaus-yellow);
+    }
+    #main-content input:focus, #main-content select:focus, #main-content textarea:focus,
+    #login-screen input:focus, #modal-box input:focus, #modal-box select:focus, #modal-box textarea:focus {
+      border-color: var(--bauhaus-blue) !important;
+      box-shadow: inset 4px 0 0 var(--bauhaus-red), 0 0 0 2px rgba(7,94,171,.16) !important;
+    }
+    #main-content thead, #main-content [class*="bg-[#F1F3F5]"], #modal-box [class*="bg-[#F1F3F5]"] {
+      background-color: #E7DECC !important;
+      color: var(--bauhaus-ink) !important;
+    }
+    #main-content table { border-collapse: separate; border-spacing: 0; }
+    #main-content th { border-bottom: 2px solid var(--bauhaus-ink); }
+    #main-content td { border-color: #D3C7B4 !important; }
+    button[class], a[class*="rounded"], #bottom-nav button {
+      transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease !important;
+    }
+    button[class]:hover, a[class*="rounded"]:hover, #bottom-nav button:hover {
+      transform: translate(-2px, -2px);
+    }
+    button[class*="bg-[#111111]"], a[class*="bg-[#111111]"] {
+      background-color: var(--bauhaus-ink) !important;
+      color: #fff !important;
+      box-shadow: 4px 4px 0 var(--bauhaus-red) !important;
+    }
+    button[class*="bg-[#2F6FA3]"], a[class*="bg-[#2F6FA3]"] {
+      background-color: var(--bauhaus-blue) !important;
+      color: #fff !important;
+      box-shadow: 4px 4px 0 var(--bauhaus-yellow) !important;
+    }
+    button[class*="bg-[#3A6B4C]"], a[class*="bg-[#3A6B4C]"] {
+      background-color: var(--bauhaus-teal) !important;
+      color: var(--bauhaus-ink) !important;
+      box-shadow: 4px 4px 0 var(--bauhaus-ink) !important;
+    }
+    [class*="text-[#2F6FA3]"] { color: var(--bauhaus-blue) !important; }
+    [class*="bg-[#2F6FA3]"] { background-color: var(--bauhaus-blue) !important; }
+    [class*="bg-[#C7DBEA]"] { background-color: var(--bauhaus-paper) !important; }
+    [class*="border-[#E8EBEE]"] { border-color: var(--bauhaus-ink) !important; }
+    #bottom-nav {
+      background: var(--bauhaus-ink) !important;
+      border: 3px solid var(--bauhaus-ink);
+      box-shadow: 5px 5px 0 var(--bauhaus-red) !important;
+    }
+    #bottom-nav button { border-radius: 0 !important; }
+    #desktop-nav button, #mobile-nav button { border-radius: 0 !important; }
+    #desktop-nav button:hover, #mobile-nav button:hover { background: var(--bauhaus-blue) !important; }
+    #toast-container > div {
+      border: 2px solid var(--bauhaus-ink) !important;
+      border-radius: 0 !important;
+      box-shadow: 4px 4px 0 var(--bauhaus-ink) !important;
+    }
+    @media (max-width: 640px) {
+      #main-content [class*="bg-[#FFFFFF]"] { box-shadow: 3px 3px 0 var(--bauhaus-ink) !important; }
+      #modal-box { border-radius: 18px 18px 0 0 !important; }
+    }
+    @media print {
+      body { background: #fff !important; background-image: none !important; }
+      #main-content [class*="bg-[#FFFFFF]"], #modal-box { box-shadow: none !important; }
+    }
+
+    /* نسخة باوهاوس عصرية: الهوية في اللمسات، لا في ازدحام الواجهة */
+    body {
+      background-color: #F6F5F1;
+      background-image:
+        radial-gradient(circle at 88% 7%, rgba(255,198,47,.16) 0 110px, transparent 111px),
+        radial-gradient(circle at 7% 92%, rgba(54,165,167,.12) 0 150px, transparent 151px);
+    }
+    #boot-screen, #login-screen { background: #F6F5F1 !important; }
+    #boot-screen { background-image: none; }
+    #app-shell aside, #mobile-drawer > div.relative {
+      background: linear-gradient(165deg, #171717 0%, #111111 76%, #183D68 76% 100%) !important;
+      border-left: 0;
+      box-shadow: 10px 0 32px rgba(15,23,42,.10) !important;
+    }
+    #app-shell aside > div:first-child, #mobile-drawer > div.relative > div:first-child {
+      border-bottom: 1px solid rgba(255,255,255,.13) !important;
+    }
+    #app-shell aside > div:first-child::after { display: none; }
+    header {
+      background: rgba(246,245,241,.82) !important;
+      border-bottom: 1px solid rgba(17,17,17,.08);
+      box-shadow: none;
+    }
+    #main-content::before { display: none; }
+    #main-content [class*="bg-[#FFFFFF]"], #modal-box, #login-screen > div {
+      background: rgba(255,255,255,.90) !important;
+      border: 1px solid rgba(17,17,17,.08) !important;
+      box-shadow: 0 12px 35px rgba(17,17,17,.06) !important;
+    }
+    #main-content [class*="rounded-3xl"], #modal-box, #login-screen > div {
+      border-radius: 24px !important;
+    }
+    #main-content [class*="rounded-full"], button[class], a[class*="rounded"], #bottom-nav {
+      border-radius: 999px !important;
+    }
+    #main-content input, #main-content select, #main-content textarea,
+    #login-screen input, #modal-box input, #modal-box select, #modal-box textarea {
+      background: #FAFAF8 !important;
+      border: 1px solid rgba(17,17,17,.12) !important;
+      border-radius: 14px !important;
+      box-shadow: none;
+    }
+    #main-content input:focus, #main-content select:focus, #main-content textarea:focus,
+    #login-screen input:focus, #modal-box input:focus, #modal-box select:focus, #modal-box textarea:focus {
+      border-color: var(--bauhaus-blue) !important;
+      box-shadow: 0 0 0 3px rgba(7,94,171,.10) !important;
+    }
+    #main-content thead, #main-content [class*="bg-[#F1F3F5]"], #modal-box [class*="bg-[#F1F3F5]"] {
+      background: #F3F3EF !important;
+    }
+    #main-content th { border-bottom: 1px solid rgba(17,17,17,.08); }
+    #main-content td { border-color: rgba(17,17,17,.07) !important; }
+    button[class], a[class*="rounded"], #bottom-nav button { transform: none !important; }
+    button[class]:hover, a[class*="rounded"]:hover, #bottom-nav button:hover { transform: translateY(-1px) !important; }
+    button[class*="bg-[#111111]"], a[class*="bg-[#111111]"] {
+      background: #171717 !important;
+      box-shadow: 0 7px 18px rgba(17,17,17,.16) !important;
+    }
+    button[class*="bg-[#2F6FA3]"], a[class*="bg-[#2F6FA3]"] {
+      background: linear-gradient(135deg, #075EAB, #0E79CE) !important;
+      box-shadow: 0 7px 18px rgba(7,94,171,.20) !important;
+    }
+    button[class*="bg-[#3A6B4C]"], a[class*="bg-[#3A6B4C]"] {
+      background: linear-gradient(135deg, #36A5A7, #21878A) !important;
+      color: #fff !important;
+      box-shadow: 0 7px 18px rgba(54,165,167,.20) !important;
+    }
+    #bottom-nav {
+      background: rgba(23,23,23,.96) !important;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 12px 30px rgba(17,17,17,.22) !important;
+      backdrop-filter: blur(14px);
+    }
+    #bottom-nav button, #desktop-nav button, #mobile-nav button { border-radius: 14px !important; }
+    #desktop-nav button:hover, #mobile-nav button:hover { background: rgba(255,255,255,.10) !important; }
+    #toast-container > div {
+      border: 0 !important;
+      border-radius: 16px !important;
+      box-shadow: 0 12px 30px rgba(17,17,17,.18) !important;
+    }
+
+    /* نظام واجهة معماري حديث: هدوء بصري + تفاصيل باوهاوس محسوبة */
+    #main-content { max-width: 1500px; gap: 1.5rem; }
+    #main-content > * { animation: bauhaus-rise .32s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes bauhaus-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    #page-title {
+      letter-spacing: -.035em;
+      font-size: clamp(1.25rem, 2vw, 1.8rem);
+      line-height: 1.15;
+    }
+    #page-title::before {
+      content: 'STEEL / OPERATIONS';
+      display: block;
+      color: var(--bauhaus-blue);
+      font-size: .58rem;
+      letter-spacing: .16em;
+      line-height: 1;
+      margin-bottom: .48rem;
+      font-family: Arial, sans-serif;
+      font-weight: 800;
+      direction: ltr;
+    }
+    #sidebar-avatar, #mobile-avatar {
+      background: linear-gradient(135deg, var(--bauhaus-yellow) 0 48%, var(--bauhaus-red) 48% 100%) !important;
+      color: var(--bauhaus-ink) !important;
+      box-shadow: none !important;
+    }
+    #desktop-nav, #mobile-nav { padding-top: 1.5rem; }
+    #desktop-nav .nav-link, #mobile-nav .nav-link {
+      position: relative;
+      min-height: 44px;
+      color: rgba(255,255,255,.66);
+      font-size: .83rem;
+      padding-inline: 1rem;
+    }
+    #desktop-nav .nav-link:hover, #mobile-nav .nav-link:hover {
+      color: #fff !important;
+      background: rgba(255,255,255,.07) !important;
+      transform: none !important;
+    }
+    #desktop-nav .nav-link.nav-active, #mobile-nav .nav-link.nav-active {
+      color: var(--bauhaus-ink) !important;
+      background: #fff !important;
+      box-shadow: none !important;
+    }
+    #desktop-nav .nav-link.nav-active::before, #mobile-nav .nav-link.nav-active::before {
+      content: '';
+      width: 4px;
+      height: 22px;
+      border-radius: 99px;
+      position: absolute;
+      right: 8px;
+      background: linear-gradient(var(--bauhaus-red) 0 50%, var(--bauhaus-yellow) 50% 100%);
+    }
+    #desktop-nav .nav-link.nav-active > span:first-child, #mobile-nav .nav-link.nav-active > span:first-child { margin-right: .6rem; }
+    #main-content .grid > [class*="bg-[#FFFFFF]"] { min-width: 0; }
+    #main-content [class*="shadow-2xs"] { box-shadow: 0 10px 30px rgba(32,38,48,.055) !important; }
+    #main-content [class*="bg-[#111111]"] {
+      background: linear-gradient(135deg, #171717 0%, #171717 72%, #0B5DAA 72% 100%) !important;
+    }
+    #main-content [class*="bg-[#111111]"] p, #main-content [class*="bg-[#111111]"] strong { color: #fff !important; }
+    #main-content [class*="bg-[#2F6FA3]"] { background: linear-gradient(135deg, #0B5DAA, #197BCE) !important; }
+    #main-content [class*="bg-amber-50"] { background: linear-gradient(135deg, #FFF8E0, #FFF0B2) !important; }
+    #main-content [class*="bg-rose-50"] { background: linear-gradient(135deg, #FFF4F2, #FFE4E0) !important; }
+    #main-content [class*="bg-emerald-50"] { background: linear-gradient(135deg, #EDFBF9, #D9F3F0) !important; }
+    #main-content [class*="bg-[#F1F3F5]"] { background: #F4F4F0 !important; }
+    #main-content h3, #main-content h4 { letter-spacing: -.02em; }
+    #main-content label { color: #464B54; }
+    #bottom-nav .bottom-active {
+      background: #fff !important;
+      color: #111 !important;
+      box-shadow: 0 3px 12px rgba(0,0,0,.15) !important;
+    }
+    #bottom-nav .bottom-active::after {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 99px;
+      background: var(--bauhaus-red);
+      display: inline-block;
+      margin-right: .12rem;
+    }
+    @media (max-width: 640px) {
+      #page-title::before { font-size: .5rem; margin-bottom: .35rem; }
+      #main-content { gap: 1rem; }
+      #main-content [class*="rounded-3xl"] { border-radius: 19px !important; }
+    }
+
+    /* فكرة "مكتب الرسم": واجهة هادئة، مباشرة، وسهلة في الاستخدام */
+    body { background: #F8F8F6; color: #1D1D1B; }
+    #boot-screen, #login-screen { background: #F8F8F6 !important; }
+    #app-shell aside, #mobile-drawer > div.relative {
+      background: #171717 !important;
+      box-shadow: 1px 0 0 rgba(255,255,255,.07) !important;
+    }
+    #app-shell aside > div:first-child { padding-top: 2.2rem; padding-bottom: 1.7rem; }
+    #app-shell aside h1 { font-size: 1.65rem; letter-spacing: .08em; }
+    header {
+      background: rgba(248,248,246,.94) !important;
+      border-bottom: 1px solid #E7E7E3;
+      box-shadow: none !important;
+    }
+    #page-title { font-size: clamp(1.2rem, 1.8vw, 1.55rem); letter-spacing: -.025em; }
+    #page-title::before { content: 'STEEL STUDIO'; color: #E3312D; letter-spacing: .12em; font-size: .55rem; }
+    #main-content { max-width: 1440px; padding-top: 1.75rem; }
+    #main-content > * { animation: none; }
+    #main-content [class*="bg-[#FFFFFF]"], #modal-box, #login-screen > div {
+      background: #FFFFFF !important;
+      border: 1px solid #E9E9E5 !important;
+      box-shadow: 0 3px 14px rgba(25,25,25,.035) !important;
+    }
+    #main-content [class*="rounded-3xl"], #modal-box, #login-screen > div { border-radius: 18px !important; }
+    #main-content [class*="rounded-full"], button[class], a[class*="rounded"], #bottom-nav { border-radius: 12px !important; }
+    #main-content .grid > [class*="bg-[#FFFFFF]"] { transition: box-shadow .18s ease, transform .18s ease; }
+    #main-content .grid > [class*="bg-[#FFFFFF]"]:hover { box-shadow: 0 12px 28px rgba(25,25,25,.07) !important; transform: translateY(-1px); }
+    #main-content input, #main-content select, #main-content textarea,
+    #login-screen input, #modal-box input, #modal-box select, #modal-box textarea {
+      background: #FAFAF9 !important;
+      border: 1px solid #E0E0DB !important;
+      border-radius: 10px !important;
+      box-shadow: none !important;
+    }
+    #main-content input:focus, #main-content select:focus, #main-content textarea:focus,
+    #login-screen input:focus, #modal-box input:focus, #modal-box select:focus, #modal-box textarea:focus {
+      border-color: #0B5DAA !important;
+      box-shadow: 0 0 0 3px rgba(11,93,170,.10) !important;
+    }
+    #main-content thead, #main-content [class*="bg-[#F1F3F5]"], #modal-box [class*="bg-[#F1F3F5]"] { background: #F7F7F4 !important; }
+    #main-content th { color: #6E6E69 !important; border-bottom: 1px solid #E9E9E5; }
+    #main-content td { border-color: #F0F0ED !important; }
+    #desktop-nav .nav-link, #mobile-nav .nav-link { color: rgba(255,255,255,.62); border-radius: 10px !important; }
+    #desktop-nav .nav-link.nav-active, #mobile-nav .nav-link.nav-active { background: #FFF !important; color: #171717 !important; }
+    #desktop-nav .nav-link.nav-active::before, #mobile-nav .nav-link.nav-active::before { width: 6px; height: 6px; right: 14px; background: #E3312D; }
+    #desktop-nav .nav-link.nav-active > span:first-child, #mobile-nav .nav-link.nav-active > span:first-child { margin-right: .5rem; }
+    #desktop-nav .nav-link:hover, #mobile-nav .nav-link:hover { background: rgba(255,255,255,.055) !important; }
+    #sidebar-avatar, #mobile-avatar { background: #FFC62F !important; color: #171717 !important; }
+    #main-content [class*="bg-[#111111]"] { background: #1D1D1B !important; }
+    #main-content [class*="bg-[#111111]"] p, #main-content [class*="bg-[#111111]"] strong { color: #fff !important; }
+    #main-content [class*="bg-[#2F6FA3]"] { background: #0B5DAA !important; }
+    #main-content [class*="bg-amber-50"] { background: #FFF9E7 !important; }
+    #main-content [class*="bg-rose-50"] { background: #FFF3F2 !important; }
+    #main-content [class*="bg-emerald-50"] { background: #F0FAF8 !important; }
+    button[class], a[class*="rounded"], #bottom-nav button { transform: none !important; box-shadow: none !important; }
+    button[class]:hover, a[class*="rounded"]:hover, #bottom-nav button:hover { transform: none !important; filter: brightness(.97); }
+    button[class*="bg-[#111111]"], a[class*="bg-[#111111]"] { background: #1D1D1B !important; box-shadow: none !important; }
+    button[class*="bg-[#2F6FA3]"], a[class*="bg-[#2F6FA3]"] { background: #0B5DAA !important; box-shadow: none !important; }
+    button[class*="bg-[#3A6B4C]"], a[class*="bg-[#3A6B4C]"] { background: #278D90 !important; color: #fff !important; box-shadow: none !important; }
+    #bottom-nav { background: #1D1D1B !important; border: 1px solid rgba(255,255,255,.10); box-shadow: 0 10px 30px rgba(0,0,0,.20) !important; border-radius: 16px !important; }
+    #bottom-nav .bottom-active { background: #fff !important; color: #171717 !important; box-shadow: none !important; }
+    #bottom-nav .bottom-active::after { display: none; }
+    #toast-container > div { border-radius: 13px !important; box-shadow: 0 9px 24px rgba(0,0,0,.14) !important; }
+    @media (max-width: 640px) {
+      #main-content { padding-top: 1rem; }
+      #main-content [class*="rounded-3xl"] { border-radius: 15px !important; }
+      #main-content .grid > [class*="bg-[#FFFFFF]"]:hover { transform: none; }
     }
   </style>
 </head>
@@ -247,6 +614,10 @@
     const LOCAL_WD_KEY = 'tashtibat_office_withdrawals_v1';
     const LOCAL_PCT_KEY = 'tashtibat_office_pct_v1';
     const LOCAL_ITEM_CONTRACTORS_KEY = 'tashtibat_item_contractors_v1';
+    const WAREHOUSE_NOTE_PREFIX = '[STEEL_WAREHOUSE]';
+    const STUDIO_SHARES_NOTE_PREFIX = '[STUDIO_PARTNER_SHARES]';
+    const LOCAL_STUDIO_SHARES_KEY = 'steel_studio_partner_shares_v1';
+    const EXPENSE_SCOPE_NOTE_PREFIX = '[EXPENSE_SCOPE]';
 
     const sb = (window.supabase && typeof window.supabase.createClient === 'function')
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -336,6 +707,7 @@
       projectSearch: '',
       accountsProjectFilter: 'ALL',
       materialsStatusFilter: 'ALL',
+      warehouseSearch: '',
       profiles: [],
       projects: [],
       items: [],
@@ -352,6 +724,7 @@
       files: [],
       notes: [],
       officeWithdrawals: [],
+      cloudWithdrawalIds: new Set(),
       expandedItems: new Set(),
       accountsTab: 'summary'
     };
@@ -627,7 +1000,7 @@
         return Number(project.office_percentage) || 0;
       }
       const m = getLocalPctMap();
-      return m[project.id] !== undefined ? Number(m[project.id]) : 15;
+      return m[project.id] !== undefined ? Number(m[project.id]) : 10;
     }
 
     function getLocalWithdrawals() {
@@ -672,6 +1045,86 @@
       return null;
     }
 
+    // نسب الشركاء محفوظة سحابياً في quick_notes مع نسخة محلية احتياطية.
+    // التقسيم يكون من حصة الاستوديو بعد احتساب نسبة المشروع، لا من إجمالي المصروف.
+    function getStudioShareSettings() {
+      const normalize = (saved, noteId = null) => {
+        let admin_pct = Math.max(0, Number(saved?.admin_pct) || 0);
+        let omar_pct = Math.max(0, Number(saved?.omar_pct) || 0);
+        // تحويل الإعداد القديم (6% / 40%) إلى التقسيم الجديد لحصة الاستوديو (60% / 40%).
+        if (saved?.split_basis !== 'studio_share' && admin_pct === 6 && omar_pct === 40) {
+          admin_pct = 60;
+          omar_pct = 40;
+        }
+        if (!admin_pct && !omar_pct) { admin_pct = 60; omar_pct = 40; }
+        return { note_id: noteId, admin_pct, omar_pct };
+      };
+      const cloud = (STATE.notes || []).find((n) => String(n.content || '').startsWith(STUDIO_SHARES_NOTE_PREFIX));
+      if (cloud) {
+        try {
+          const saved = JSON.parse(String(cloud.content).slice(STUDIO_SHARES_NOTE_PREFIX.length));
+          return normalize(saved, cloud.id);
+        } catch (_) {}
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem(LOCAL_STUDIO_SHARES_KEY) || '{}');
+        return normalize(saved);
+      } catch (_) {
+        return { note_id: null, admin_pct: 60, omar_pct: 40 };
+      }
+    }
+
+    function saveLocalStudioShareSettings(settings) {
+      try { localStorage.setItem(LOCAL_STUDIO_SHARES_KEY, JSON.stringify({ admin_pct: settings.admin_pct, omar_pct: settings.omar_pct })); } catch (_) {}
+    }
+
+    function getPartnerShareSummary(project, financials = computeFinancials(project)) {
+      const settings = getStudioShareSettings();
+      const base = Number(financials.officeEarned) || 0;
+      const withdrawals = STATE.officeWithdrawals.filter((w) => w.project_id === project.id);
+      const isOmar = (w) => String(w.withdrawn_by || '').includes('عمر');
+      const isAdmin = (w) => {
+        const who = String(w.withdrawn_by || '');
+        return who.includes('شريك') || who.includes('إدارة') || who.includes('المكتب');
+      };
+      const adminWithdrawn = withdrawals.filter(isAdmin).reduce((s, w) => s + (Number(w.amount) || 0), 0);
+      const omarWithdrawn = withdrawals.filter(isOmar).reduce((s, w) => s + (Number(w.amount) || 0), 0);
+      const adminDue = Math.round(base * settings.admin_pct / 100);
+      const omarDue = Math.round(base * settings.omar_pct / 100);
+      return {
+        base, studioPct: Number(financials.officePct) || 0, settings, adminDue, omarDue, adminWithdrawn, omarWithdrawn,
+        adminRemaining: adminDue - adminWithdrawn,
+        omarRemaining: omarDue - omarWithdrawn
+      };
+    }
+
+    function getExpenseScopeRecord(expenseId) {
+      for (const note of (STATE.notes || [])) {
+        const content = String(note.content || '');
+        if (!content.startsWith(EXPENSE_SCOPE_NOTE_PREFIX)) continue;
+        try {
+          const row = JSON.parse(content.slice(EXPENSE_SCOPE_NOTE_PREFIX.length));
+          if (row.expense_id === expenseId) return { ...row, note_id: note.id };
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    function getExpenseScope(expenseId) {
+      return getExpenseScopeRecord(expenseId)?.scope === 'other' ? 'other' : 'general';
+    }
+
+    async function saveExpenseScope(expenseId, scope) {
+      if (!sb || !expenseId) return;
+      const current = getExpenseScopeRecord(expenseId);
+      const content = EXPENSE_SCOPE_NOTE_PREFIX + JSON.stringify({ expense_id: expenseId, scope: scope === 'other' ? 'other' : 'general' });
+      const request = current?.note_id
+        ? sb.from('quick_notes').update({ content }).eq('id', current.note_id)
+        : sb.from('quick_notes').insert({ user_id: STATE.session?.user?.id || null, content });
+      const { error } = await request;
+      if (error) throw error;
+    }
+
     // حساب المؤشرات المالية مع خصم سحوبات المكتب فوراً من الرصيد المتاح
     function computeFinancials(project) {
       const pItems = STATE.items.filter((i) => i.project_id === project.id);
@@ -690,16 +1143,19 @@
         .filter((p) => p.project_id === project.id)
         .reduce((s, p) => s + (Number(p.amount) || 0), 0);
 
-      const expensesTotal = STATE.expenses
-        .filter((e) => e.project_id === project.id)
+      const projectExpenses = STATE.expenses.filter((e) => e.project_id === project.id);
+      const expensesTotal = projectExpenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const otherExpensesTotal = projectExpenses.filter((e) => getExpenseScope(e.id) === 'other')
         .reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const generalExpensesTotal = expensesTotal - otherExpensesTotal;
 
       const designCost = (Number(project.design_3d_cost) || 0) + (Number(project.execution_plans_cost) || 0);
       const totalSpent = itemsCost + expensesTotal + designCost;
+      const officeBase = itemsCost + generalExpensesTotal + designCost;
       const contract = Number(project.contract_value) || 0;
 
       const officePct = getProjectOfficePct(project);
-      const officeEarned = Math.round((totalSpent * officePct) / 100);
+      const officeEarned = Math.round((officeBase * officePct) / 100);
       const officeWithdrawn = STATE.officeWithdrawals
         .filter((w) => w.project_id === project.id)
         .reduce((s, w) => s + (Number(w.amount) || 0), 0);
@@ -710,8 +1166,11 @@
       return {
         itemsCost,
         expensesTotal,
+        generalExpensesTotal,
+        otherExpensesTotal,
         designCost,
         totalSpent,
+        officeBase,
         paymentsTotal,
         contract,
         balanceBeforeOffice,
@@ -775,11 +1234,13 @@
     // 3. شريط التنقل وإدارة الصفحات
     // =========================================================================
     const NAV_ITEMS = [
+      { id: 'inquiries', icon: '📋', label: 'طلبات العملاء', title: 'طلبات العملاء', visible: () => STATE.session?.user?.id === '04408dcb-d9b6-4c51-9ee0-d4a5bec202f7' },
       { id: 'home', icon: '🏠', label: 'الرئيسية', title: 'لوحة المتابعة الرئيسية', visible: () => true },
       { id: 'projects', icon: '🏗️', label: 'المشاريع', title: 'المشاريع والبنود', visible: () => true },
       { id: 'accounts', icon: '💰', label: 'الحسابات', title: 'الحسابات وسحوبات الاستوديو', visible: () => true },
       { id: 'payments', icon: '🧾', label: 'دفعات العملاء', title: 'دفعات العملاء', visible: () => canSeeFinance() },
       { id: 'materials', icon: '📦', label: 'طلبات الخامات', title: 'طلبات الخامات', visible: () => true },
+      { id: 'warehouse', icon: '🏪', label: 'المخزن', title: 'المخزن والجرد', visible: () => true },
       { id: 'appointments', icon: '📅', label: 'المواعيد والمهام', title: 'المواعيد والمهام', visible: () => true },
       { id: 'workers', icon: '👷', label: 'العمال والصنايعية', title: 'العمال والصنايعية', visible: () => true },
       { id: 'team', icon: '👥', label: 'الفريق والصلاحيات', title: 'الفريق والصلاحيات', visible: () => isMainAdmin() },
@@ -796,8 +1257,8 @@
         const active = STATE.activeTab === n.id;
         return `
           <button onclick="switchTab('${n.id}')${isMobile ? '; toggleMobileMenu(false)' : ''}"
-            class="w-full text-right px-4 py-3 rounded-3xl text-sm font-extrabold transition-all cursor-pointer flex items-center gap-3 ${
-              active ? 'bg-white text-[#111111] shadow-md' : 'text-[#D4D4D4] hover:bg-white/10 hover:text-white'
+            class="nav-link w-full text-right px-4 py-3 rounded-3xl text-sm font-extrabold transition-all cursor-pointer flex items-center gap-3 ${
+              active ? 'nav-active bg-white text-[#111111] shadow-md' : 'text-[#D4D4D4] hover:bg-white/10 hover:text-white'
             }">
             <span class="text-lg" aria-hidden="true">${n.icon}</span>
             <span class="flex-1">${n.label}</span>
@@ -814,7 +1275,7 @@
         bn.innerHTML = bottom.map((n) => {
           const active = STATE.activeTab === n.id;
           return active
-            ? `<button onclick="switchTab('${n.id}')" class="h-12 px-4 rounded-full bg-white text-[#111111] flex items-center gap-1.5 text-sm font-extrabold cursor-pointer"><span class="text-lg" aria-hidden="true">${n.icon}</span><span>${n.label}</span></button>`
+            ? `<button onclick="switchTab('${n.id}')" class="bottom-active h-12 px-4 rounded-full bg-white text-[#111111] flex items-center gap-1.5 text-sm font-extrabold cursor-pointer"><span class="text-lg" aria-hidden="true">${n.icon}</span><span>${n.label}</span></button>`
             : `<button onclick="switchTab('${n.id}')" aria-label="${n.label}" class="w-12 h-12 rounded-full flex items-center justify-center text-xl text-white cursor-pointer">${n.icon}</button>`;
         }).join('') + `<button onclick="toggleMobileMenu(true)" aria-label="المزيد" class="w-12 h-12 rounded-full flex items-center justify-center text-xl text-white cursor-pointer relative">☰${apptBadge ? '<span class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-rose-500"></span>' : ''}</button>`;
       }
@@ -846,10 +1307,12 @@
       titleEl.textContent = currentNav ? (currentNav.title || currentNav.label) : 'Steel Studio';
 
       if (STATE.activeTab === 'home') main.innerHTML = renderHomeView(allowed);
+      else if (STATE.activeTab === 'inquiries') { renderClientInquiries(main); }
       else if (STATE.activeTab === 'projects') main.innerHTML = renderProjectsListView(allowed);
       else if (STATE.activeTab === 'accounts') main.innerHTML = renderAccountsAndExpensesView(allowed);
       else if (STATE.activeTab === 'payments') main.innerHTML = renderClientPaymentsView(allowed);
       else if (STATE.activeTab === 'materials') main.innerHTML = renderMaterialsView(allowed);
+      else if (STATE.activeTab === 'warehouse') main.innerHTML = renderWarehouseView(allowed);
       else if (STATE.activeTab === 'appointments') main.innerHTML = renderAppointmentsView(allowed);
       else if (STATE.activeTab === 'workers') main.innerHTML = renderWorkersView(allowed);
       else if (STATE.activeTab === 'team') main.innerHTML = renderTeamView();
@@ -1117,7 +1580,7 @@
               </div>
               <div>
                 <label class="block font-extrabold text-[#4A4F57] mb-1">نسبة المكتب (%)</label>
-                <input id="np-pct" type="number" min="0" max="100" step="0.5" value="15" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE]" />
+                <input id="np-pct" type="number" min="0" max="100" step="0.5" value="10" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE]" />
               </div>
               <div>
                 <label class="block font-extrabold text-[#4A4F57] mb-1">المرحلة</label>
@@ -2004,6 +2467,13 @@
               </div>
             </div>
             <div>
+              <label class="block font-extrabold text-[#4A4F57] mb-1">طريقة الاحتساب</label>
+              <select id="eexp-scope" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] font-bold">
+                <option value="general" ${getExpenseScope(exp.id) === 'general' ? 'selected' : ''}>مصروفات عامة — تدخل في نسبة المكتب</option>
+                <option value="other" ${getExpenseScope(exp.id) === 'other' ? 'selected' : ''}>مصروفات أخرى — لا تدخل في نسبة المكتب</option>
+              </select>
+            </div>
+            <div>
               <label class="block font-extrabold text-[#4A4F57] mb-1">الوصف *</label>
               <input id="eexp-desc" type="text" required value="${exp.description || ''}" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE]" />
             </div>
@@ -2031,6 +2501,7 @@
           expense_date: document.getElementById('eexp-date').value
         }).eq('id', expId);
         if (error) throw error;
+        await saveExpenseScope(expId, document.getElementById('eexp-scope').value);
         closeModal();
         await refreshAllData();
         showToast('تم تعديل المصروف العام وتحديث الرصيد.');
@@ -2044,6 +2515,8 @@
       try {
         const { error } = await sb.from('general_expenses').delete().eq('id', expId);
         if (error) throw error;
+        const scopeNote = getExpenseScopeRecord(expId);
+        if (scopeNote?.note_id) await sb.from('quick_notes').delete().eq('id', scopeNote.note_id);
         await refreshAllData();
         showToast('تم حذف المصروف العام.');
       } catch (err) {
@@ -2162,51 +2635,54 @@
 
     async function submitEditWithdrawal(e, wdId) {
       e.preventDefault();
+      if (!sb) return showToast('تعذر الاتصال بالسحابة؛ لم يتم حفظ التعديل.', 'error');
       const patch = {
         withdrawn_by: document.getElementById('ewd-by').value.trim(),
         amount: Number(document.getElementById('ewd-amount').value),
         withdrawal_date: document.getElementById('ewd-date').value,
         notes: document.getElementById('ewd-notes').value.trim()
       };
-
-      const local = getLocalWithdrawals().map((w) => (w.id === wdId ? { ...w, ...patch } : w));
-      saveLocalWithdrawals(local);
-      STATE.officeWithdrawals = STATE.officeWithdrawals.map((w) => (w.id === wdId ? { ...w, ...patch } : w));
-
-      if (sb) {
+      try {
+        const { error } = await sb.from('office_withdrawals').update(patch).eq('id', wdId);
+        if (error) throw error;
+        const updated = { ...STATE.officeWithdrawals.find((x) => x.id === wdId), ...patch };
+        const local = getLocalWithdrawals().map((w) => (w.id === wdId ? { ...w, ...patch } : w));
+        saveLocalWithdrawals(local);
+        STATE.officeWithdrawals = STATE.officeWithdrawals.map((w) => (w.id === wdId ? updated : w));
         try {
-          await sb.from('office_withdrawals').update(patch).eq('id', wdId);
+          await sb.from('quick_notes').update({ content: `[STUDIO_WD]${JSON.stringify(updated)}` }).like('content', `[STUDIO_WD]%"id":"${wdId}"%`);
         } catch (_) {}
-        try {
-          await sb.from('quick_notes').update({
-            content: `[STUDIO_WD]${JSON.stringify({ id: wdId, project_id: STATE.officeWithdrawals.find((x) => x.id === wdId)?.project_id, ...patch })}`
-          }).like('content', `[STUDIO_WD]%"id":"${wdId}"%`);
-        } catch (_) {}
-      }
-
-      closeModal();
-      renderCurrentView();
-      await refreshAllData();
-      showToast('تم تعديل سحب المكتب وإعادة احتساب الرصيد المتاح.');
+        closeModal();
+        await refreshAllData();
+        showToast('تم تعديل السحب وحفظه سحابيًا؛ سيظهر في كل الأجهزة.');
+      } catch (err) { showToast(translateError(err, 'تعذر حفظ التعديل سحابيًا؛ لم يتغير السجل.'), 'error'); }
     }
 
     async function deleteOfficeWithdrawal(wdId) {
-      const local = getLocalWithdrawals().filter((w) => w.id !== wdId);
-      saveLocalWithdrawals(local);
-      STATE.officeWithdrawals = STATE.officeWithdrawals.filter((w) => w.id !== wdId);
+      if (!sb) return showToast('تعذر الاتصال بالسحابة؛ لم يتم حذف السجل.', 'error');
+      try {
+        const { error } = await sb.from('office_withdrawals').delete().eq('id', wdId);
+        if (error) throw error;
+        const local = getLocalWithdrawals().filter((w) => w.id !== wdId);
+        saveLocalWithdrawals(local);
+        STATE.officeWithdrawals = STATE.officeWithdrawals.filter((w) => w.id !== wdId);
+        try { await sb.from('quick_notes').delete().like('content', `[STUDIO_WD]%"id":"${wdId}"%`); } catch (_) {}
+        await refreshAllData();
+        showToast('تم حذف السحب سحابيًا وتحديث الحسابات على كل الأجهزة.');
+      } catch (err) { showToast(translateError(err, 'تعذر حذف السجل سحابيًا.'), 'error'); }
+    }
 
-      if (sb) {
-        try {
-          await sb.from('office_withdrawals').delete().eq('id', wdId);
-        } catch (_) {}
-        try {
-          await sb.from('quick_notes').delete().like('content', `[STUDIO_WD]%"id":"${wdId}"%`);
-        } catch (_) {}
-      }
-
-      renderCurrentView();
-      await refreshAllData();
-      showToast('تم حذف حركة السحب وإعادة المبلغ للرصيد المتاح.');
+    async function syncLocalWithdrawalsToCloud() {
+      if (!sb) return showToast('تعذر الاتصال بالسحابة.', 'error');
+      const pending = getLocalWithdrawals().filter((w) => w?.id && !STATE.cloudWithdrawalIds.has(w.id));
+      if (!pending.length) return showToast('كل سحوبات هذا الجهاز متزامنة بالفعل.');
+      try {
+        const rows = pending.map((w) => ({ id: w.id, project_id: w.project_id, amount: Number(w.amount) || 0, withdrawn_by: w.withdrawn_by || 'المكتب', withdrawal_date: w.withdrawal_date || todayLocal(), notes: w.notes || '' }));
+        const { error } = await sb.from('office_withdrawals').upsert(rows, { onConflict: 'id' });
+        if (error) throw error;
+        await refreshAllData();
+        showToast(`تمت مزامنة ${rows.length} سحب محلي مع السحابة بنجاح.`);
+      } catch (err) { showToast(translateError(err, 'تعذرت مزامنة السحوبات المحلية.'), 'error'); }
     }
 
     // =========================================================================
@@ -2260,6 +2736,7 @@
 
     async function submitOfficeWithdrawal(e, projectId) {
       e.preventDefault();
+      if (!sb) return showToast('تعذر الاتصال بالسحابة؛ لم يتم تسجيل السحب.', 'error');
       const amount = Number(document.getElementById('wd-amount').value);
       const withdrawn_by = document.getElementById('wd-by').value;
       const withdrawal_date = document.getElementById('wd-date').value;
@@ -2277,37 +2754,53 @@
         created_at: new Date().toISOString()
       };
 
-      // حفظ دائم محلياً لضمان عدم ضياع السحوبات أبداً عند إعادة تحميل الصفحة
-      const local = getLocalWithdrawals();
-      local.unshift(row);
-      saveLocalWithdrawals(local);
-      STATE.officeWithdrawals = [row, ...STATE.officeWithdrawals];
+      try {
+        const { error } = await sb.from('office_withdrawals').insert({
+          id: row.id,
+          project_id: projectId,
+          amount,
+          withdrawn_by,
+          withdrawal_date,
+          notes
+        });
+        if (error) throw error;
+        // النسخة الاحتياطية السحابية لا تؤثر في نجاح الحفظ الرئيسي.
+        try {
+          await sb.from('quick_notes').insert({ user_id: STATE.session?.user?.id || null, project_id: projectId, content: `[STUDIO_WD]${JSON.stringify(row)}` });
+        } catch (_) {}
+        const local = getLocalWithdrawals();
+        local.unshift(row);
+        saveLocalWithdrawals(local);
+        STATE.officeWithdrawals = [row, ...STATE.officeWithdrawals];
+        closeModal();
+        await refreshAllData();
+        showToast(`تم تسجيل سحب (${formatEGP(amount)}) وحفظه سحابيًا لكل الأجهزة.`);
+      } catch (err) { showToast(translateError(err, 'تعذر تسجيل السحب سحابيًا؛ لم يتم اعتماده.'), 'error'); }
+    }
 
-      if (sb) {
-        try {
-          await sb.from('office_withdrawals').insert({
-            id: row.id,
-            project_id: projectId,
-            amount,
-            withdrawn_by,
-            withdrawal_date,
-            notes
-          });
-        } catch (_) {}
-        // حفظ نسخة احتياطية سحابية في جدول quick_notes لضمان ثباتها عبر كل الأجهزة والمتصفحات
-        try {
-          await sb.from('quick_notes').insert({
-            user_id: STATE.session?.user?.id || null,
-            project_id: projectId,
-            content: `[STUDIO_WD]${JSON.stringify(row)}`
-          });
-        } catch (_) {}
+    async function saveStudioShareSettings(e) {
+      e.preventDefault();
+      const admin_pct = Number(document.getElementById('share-admin-pct').value);
+      const omar_pct = Number(document.getElementById('share-omar-pct').value);
+      if (!Number.isFinite(admin_pct) || !Number.isFinite(omar_pct) || admin_pct < 0 || omar_pct < 0 || Math.abs(admin_pct + omar_pct - 100) > 0.001) {
+        return showToast('أدخل نسبًا صحيحة، ويجب أن يكون مجموع تقسيم الشركاء 100٪.', 'error');
       }
-
-      closeModal();
-      renderCurrentView();
-      await refreshAllData();
-      showToast(`تم تسجيل سحب (${formatEGP(amount)}) باسم ${withdrawn_by} وخصمه من الرصيد المتاح للمشروع.`);
+      const settings = { admin_pct, omar_pct, split_basis: 'studio_share' };
+      saveLocalStudioShareSettings(settings);
+      if (!sb) { renderCurrentView(); return showToast('تم حفظ النسب محليًا.'); }
+      try {
+        const existing = getStudioShareSettings();
+        const content = STUDIO_SHARES_NOTE_PREFIX + JSON.stringify(settings);
+        if (existing.note_id) {
+          const { error } = await sb.from('quick_notes').update({ content }).eq('id', existing.note_id);
+          if (error) throw error;
+        } else {
+          const { error } = await sb.from('quick_notes').insert({ user_id: STATE.session?.user?.id || null, content });
+          if (error) throw error;
+        }
+        await refreshAllData();
+        showToast('تم حفظ نسب الشركاء سحابيًا وإعادة احتساب الحقوق.');
+      } catch (err) { showToast(translateError(err), 'error'); }
     }
 
     function renderAccountsAndExpensesView(allowed) {
@@ -2317,18 +2810,32 @@
         month: 'long',
         day: 'numeric'
       });
-      const accTab = (!canSeeFinance() && ['withdrawals', 'payments'].includes(STATE.accountsTab)) ? 'summary' : STATE.accountsTab;
+      const accTab = (!canSeeFinance() && ['shares', 'withdrawals', 'payments'].includes(STATE.accountsTab)) ? 'summary' : STATE.accountsTab;
       const cls = (t) => (accTab === t ? '' : 'hidden');
       const accTabs = [['summary', 'الملخص'], ['expenses', 'المصروفات'], ['items', 'تفصيل البنود']]
-        .concat(canSeeFinance() ? [['withdrawals', 'سحوبات الاستوديو'], ['payments', 'دفعات العملاء']] : []);
+        .concat(canSeeFinance() ? [['shares', 'حقوق الشركاء'], ['withdrawals', 'سحوبات الاستوديو'], ['payments', 'دفعات العملاء']] : []);
       const target = STATE.accountsProjectFilter === 'ALL'
         ? allowed
         : allowed.filter((p) => p.id === STATE.accountsProjectFilter);
       const targetIds = new Set(target.map((p) => p.id));
       const filteredExpenses = STATE.expenses.filter((e) => targetIds.has(e.project_id));
+      const filteredGeneralExpenses = filteredExpenses.filter((e) => getExpenseScope(e.id) === 'general');
+      const filteredOtherExpenses = filteredExpenses.filter((e) => getExpenseScope(e.id) === 'other');
       const filteredWithdrawals = STATE.officeWithdrawals.filter((w) => targetIds.has(w.project_id));
       const filteredItems = STATE.items.filter((it) => targetIds.has(it.project_id));
       const filteredPayments = STATE.payments.filter((pay) => targetIds.has(pay.project_id));
+      const shareSettings = getStudioShareSettings();
+      const partnerTotals = target.reduce((sum, p) => {
+        const share = getPartnerShareSummary(p);
+        sum.base += share.base;
+        sum.adminDue += share.adminDue;
+        sum.omarDue += share.omarDue;
+        sum.adminWithdrawn += share.adminWithdrawn;
+        sum.omarWithdrawn += share.omarWithdrawn;
+        sum.adminRemaining += share.adminRemaining;
+        sum.omarRemaining += share.omarRemaining;
+        return sum;
+      }, { base: 0, adminDue: 0, omarDue: 0, adminWithdrawn: 0, omarWithdrawn: 0, adminRemaining: 0, omarRemaining: 0 });
       const scopeTitle = STATE.accountsProjectFilter === 'ALL'
         ? 'جميع المشاريع الجارية'
         : (target[0]?.name || 'مشروع محدد');
@@ -2371,8 +2878,8 @@
           <div class="acc-sec ${cls('expenses')} max-w-2xl no-print">
             <form onsubmit="submitGlobalExpense(event)" class="bg-[#FFFFFF] border border-[#E8EBEE] rounded-3xl p-5 space-y-3.5 text-xs shadow-2xs">
               <div class="pb-2.5 border-b border-[#EEF0F2]">
-                <h4 class="font-black text-sm text-[#2F6FA3]">إضافة مصروف عام جديد</h4>
-                <p class="text-[11px] text-[#6B7280] font-semibold mt-0.5">يُخصم تلقائياً من الرصيد المتاح للمشروع</p>
+                <h4 class="font-black text-sm text-[#2F6FA3]">إضافة مصروف جديد</h4>
+                <p class="text-[11px] text-[#6B7280] font-semibold mt-0.5">النوعان يُخصمان من الرصيد؛ المصروف العام وحده يدخل في نسبة المكتب.</p>
               </div>
               <div>
                 <label class="block text-[#4A4F57] font-extrabold mb-1">المشروع *</label>
@@ -2380,11 +2887,18 @@
                   ${allowed.map((p) => `<option value="${p.id}">${p.name}</option>`).join('')}
                 </select>
               </div>
-              <div class="grid grid-cols-2 gap-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div>
                   <label class="block text-[#4A4F57] font-extrabold mb-1">النوع</label>
                   <select id="ge-cat" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] text-[#111111] font-bold">
                     ${Object.entries(EXPENSE_CAT_AR).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[#4A4F57] font-extrabold mb-1">قسم المصروف</label>
+                  <select id="ge-scope" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] text-[#111111] font-bold">
+                    <option value="general">مصروفات عامة (تدخل في النسبة)</option>
+                    <option value="other">مصروفات أخرى (بدون نسبة)</option>
                   </select>
                 </div>
                 <div>
@@ -2449,6 +2963,33 @@
               }).join('')}
             </div>
 
+            ${canSeeFinance() ? `
+            <div class="acc-sec ${cls('shares')} space-y-5">
+              <div class="bg-[#111111] text-white rounded-3xl p-5 sm:p-6 shadow-lg">
+                <div class="flex flex-wrap gap-4 justify-between items-start">
+                  <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-[#BFD6E8] text-[11px] font-extrabold">حقوق الشركاء — ${scopeTitle}</span>
+                    <h4 class="mt-3 text-xl sm:text-2xl font-black">تقسيم حصة الاستوديو بين الشركاء</h4>
+                    <p class="text-xs sm:text-sm text-[#D4D4D4] mt-1.5">تُحسب نسبة الاستوديو من المشروع أولًا، ثم تُقسَّم هذه الحصة بين الشركاء.</p>
+                  </div>
+                  <div class="bg-white/10 rounded-3xl px-4 py-3 text-xs font-bold min-w-48"><span class="text-[#BFD6E8] block">إجمالي حصة الاستوديو</span><strong class="text-lg text-white">${formatEGP(partnerTotals.base)}</strong></div>
+                </div>
+              </div>
+
+              <form onsubmit="saveStudioShareSettings(event)" class="bg-[#FFFFFF] border border-[#E8EBEE] rounded-3xl p-5 shadow-2xs">
+                <div class="flex flex-wrap justify-between items-center gap-2 pb-4 border-b border-[#EEF0F2]"><div><h4 class="font-black text-base text-[#111111]">تقسيم حصة الاستوديو</h4><p class="text-xs text-[#6B7280] font-semibold mt-0.5">مثال: إذا كانت حصة الاستوديو 10٪، يُقسم هذا الـ10٪ بين الشركاء. الإعداد قابل للتعديل ويحفظ سحابيًا.</p></div><span class="text-xs font-extrabold bg-[#F1F3F5] px-3 py-1.5 rounded-full">الإجمالي: ${Number(shareSettings.admin_pct + shareSettings.omar_pct)}%</span></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4"><div><label class="block text-xs font-extrabold text-[#4A4F57] mb-1">شريك / إدارة من حصة الاستوديو (%)</label><input id="share-admin-pct" type="number" required min="0" max="100" step="0.01" value="${shareSettings.admin_pct}" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] text-[#111111] font-bold" /></div><div><label class="block text-xs font-extrabold text-[#4A4F57] mb-1">مهندس عمر من حصة الاستوديو (%)</label><input id="share-omar-pct" type="number" required min="0" max="100" step="0.01" value="${shareSettings.omar_pct}" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] text-[#111111] font-bold" /></div></div>
+                <button type="submit" class="mt-4 px-5 py-2.5 rounded-full bg-[#111111] text-white font-extrabold text-xs cursor-pointer">حفظ النسب وإعادة الحساب</button>
+              </form>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-[#FFFFFF] border border-[#E8EBEE] rounded-3xl p-5 space-y-3 shadow-2xs"><div class="flex justify-between items-center"><h4 class="font-black text-base">شريك / إدارة</h4><span class="px-3 py-1 rounded-full bg-[#F1F3F5] text-[#111111] font-black text-sm">${shareSettings.admin_pct}%</span></div><div class="grid grid-cols-2 gap-2.5 text-xs"><div class="p-3 rounded-3xl bg-[#F1F3F5]"><span class="text-[#6B7280] block">إجمالي المستحق</span><strong class="text-[#111111] font-black">${formatEGP(partnerTotals.adminDue)}</strong></div><div class="p-3 rounded-3xl bg-rose-50"><span class="text-rose-800 block">تم سحبه</span><strong class="text-rose-900 font-black">-${formatEGP(partnerTotals.adminWithdrawn)}</strong></div></div><div class="p-3.5 rounded-3xl bg-[#2F6FA3]/12 border border-[#2F6FA3]/25"><span class="text-[#2F6FA3] font-bold text-xs block">المتبقي له الآن</span><strong class="text-xl text-[#111111] font-black">${formatEGP(partnerTotals.adminRemaining)}</strong></div></div>
+                <div class="bg-[#FFFFFF] border border-[#E8EBEE] rounded-3xl p-5 space-y-3 shadow-2xs"><div class="flex justify-between items-center"><h4 class="font-black text-base">مهندس عمر</h4><span class="px-3 py-1 rounded-full bg-[#F1F3F5] text-[#111111] font-black text-sm">${shareSettings.omar_pct}%</span></div><div class="grid grid-cols-2 gap-2.5 text-xs"><div class="p-3 rounded-3xl bg-[#F1F3F5]"><span class="text-[#6B7280] block">إجمالي المستحق</span><strong class="text-[#111111] font-black">${formatEGP(partnerTotals.omarDue)}</strong></div><div class="p-3 rounded-3xl bg-rose-50"><span class="text-rose-800 block">تم سحبه</span><strong class="text-rose-900 font-black">-${formatEGP(partnerTotals.omarWithdrawn)}</strong></div></div><div class="p-3.5 rounded-3xl bg-[#2F6FA3]/12 border border-[#2F6FA3]/25"><span class="text-[#2F6FA3] font-bold text-xs block">المتبقي له الآن</span><strong class="text-xl text-[#111111] font-black">${formatEGP(partnerTotals.omarRemaining)}</strong></div></div>
+              </div>
+
+              <div class="bg-[#FFFFFF] border border-[#E8EBEE] rounded-3xl overflow-hidden shadow-2xs"><div class="p-4 border-b border-[#EEF0F2]"><h4 class="font-black text-sm text-[#111111]">تفصيل الحقوق حسب المشروع</h4></div><div class="overflow-x-auto"><table class="w-full text-right text-xs"><thead class="bg-[#F1F3F5] text-[#4A4F57] font-extrabold"><tr><th class="p-3.5">المشروع</th><th class="p-3.5">حصة الاستوديو</th><th class="p-3.5">متبقي شريك / إدارة</th><th class="p-3.5">متبقي مهندس عمر</th></tr></thead><tbody class="divide-y divide-[#EEF0F2]">${target.map((p) => { const share = getPartnerShareSummary(p); return `<tr><td class="p-3.5 font-extrabold text-[#111111]">${p.name}<span class="block text-[11px] text-[#6B7280] mt-1">نسبة الاستوديو: ${share.studioPct}%</span></td><td class="p-3.5 text-[#4A4F57]">${formatEGP(share.base)}</td><td class="p-3.5 font-black text-[#2F6FA3]">${formatEGP(share.adminRemaining)}</td><td class="p-3.5 font-black text-[#2F6FA3]">${formatEGP(share.omarRemaining)}</td></tr>`; }).join('') || '<tr><td colspan="4" class="p-8 text-center text-[#6B7280] font-bold">لا توجد مشاريع ضمن هذا التصفية.</td></tr>'}</tbody></table></div></div>
+            </div>` : ''}
+
             <!-- جدول تفصيل تكاليف البنود الـ 11 (يظهر بوضوح في التقرير والطباعة) -->
             <div class="acc-sec ${cls('items')} bg-[#FFFFFF] border border-[#E8EBEE] rounded-3xl overflow-hidden shadow-2xs print-clean-card">
               <div class="p-4 border-b border-[#EEF0F2] flex justify-between items-center">
@@ -2495,14 +3036,18 @@
             </div>
 
             <div class="acc-sec ${cls('expenses')} bg-[#FFFFFF] border border-[#E8EBEE] rounded-3xl overflow-hidden shadow-2xs print-clean-card">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#E8EBEE] border-b border-[#E8EBEE]">
+                <div class="bg-[#FFFFFF] p-4"><span class="text-xs font-extrabold text-[#2F6FA3] block">مصروفات عامة — تدخل في نسبة المكتب</span><strong class="mt-1 block text-lg text-[#111111] font-black">${formatEGP(filteredGeneralExpenses.reduce((s, e) => s + (Number(e.amount) || 0), 0))}</strong></div>
+                <div class="bg-[#FFFFFF] p-4"><span class="text-xs font-extrabold text-amber-800 block">مصروفات أخرى — لا تدخل في النسبة</span><strong class="mt-1 block text-lg text-[#111111] font-black">${formatEGP(filteredOtherExpenses.reduce((s, e) => s + (Number(e.amount) || 0), 0))}</strong></div>
+              </div>
               <div class="p-4 border-b border-[#EEF0F2] flex justify-between items-center">
-                <h4 class="font-black text-sm text-[#111111]">سجل المصروفات العامة (${filteredExpenses.length})</h4>
+                <h4 class="font-black text-sm text-[#111111]">سجل المصروفات (${filteredExpenses.length})</h4>
                 <span class="text-xs font-extrabold text-[#2F6FA3] bg-[#F1F3F5] px-3 py-1 rounded-xl">${formatEGP(filteredExpenses.reduce((s, e) => s + (Number(e.amount) || 0), 0))}</span>
               </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-right text-xs">
                   <thead class="bg-[#F1F3F5] text-[#4A4F57] font-extrabold">
-                    <tr><th class="p-3.5">التاريخ</th><th class="p-3.5">المشروع</th><th class="p-3.5">النوع</th><th class="p-3.5">الوصف</th><th class="p-3.5">القيمة</th><th class="p-3.5 no-print">إجراءات</th></tr>
+                    <tr><th class="p-3.5">التاريخ</th><th class="p-3.5">المشروع</th><th class="p-3.5">النوع</th><th class="p-3.5">الاحتساب</th><th class="p-3.5">الوصف</th><th class="p-3.5">القيمة</th><th class="p-3.5 no-print">إجراءات</th></tr>
                   </thead>
                   <tbody class="divide-y divide-[#EEF0F2]">
                     ${filteredExpenses.length ? filteredExpenses.map((e) => `
@@ -2510,13 +3055,14 @@
                         <td class="p-3.5 text-[#6B7280] whitespace-nowrap">${e.expense_date}</td>
                         <td class="p-3.5 font-extrabold text-[#111111]">${allowed.find((p) => p.id === e.project_id)?.name || 'مشروع'}</td>
                         <td class="p-3.5 text-[#4A4F57]">${EXPENSE_CAT_AR[e.category] || e.category}</td>
+                        <td class="p-3.5">${getExpenseScope(e.id) === 'other' ? '<span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 font-bold">أخرى — بدون نسبة</span>' : '<span class="px-2.5 py-1 rounded-full bg-[#2F6FA3]/10 text-[#2F6FA3] font-bold">عامة — تدخل النسبة</span>'}</td>
                         <td class="p-3.5 text-[#111111]">${e.description}</td>
                         <td class="p-3.5 font-black text-[#2F6FA3] whitespace-nowrap">${formatEGP(e.amount)}</td>
                         <td class="p-3.5 whitespace-nowrap no-print">
                           <button onclick="openEditExpenseModal('${e.id}')" class="px-2.5 py-1 rounded-lg bg-[#F1F3F5] hover:bg-[#E6E9EC] text-[#111111] font-bold text-[11px] cursor-pointer">تعديل</button>
                           <button onclick="openConfirmDeleteModal('حذف مصروف عام', 'هل أنت متأكد من حذف هذا المصروف (${formatEGP(e.amount)})؟', () => deleteExpense('${e.id}'))" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 font-bold text-[11px] cursor-pointer">حذف</button>
                         </td>
-                      </tr>`).join('') : '<tr><td colspan="6" class="p-8 text-center text-[#6B7280] font-bold">لا توجد مصروفات عامة مسجلة.</td></tr>'}
+                      </tr>`).join('') : '<tr><td colspan="7" class="p-8 text-center text-[#6B7280] font-bold">لا توجد مصروفات مسجلة.</td></tr>'}
                   </tbody>
                 </table>
               </div>
@@ -2526,7 +3072,7 @@
             <div class="acc-sec ${cls('withdrawals')} bg-[#FFFFFF] border border-[#E8EBEE] rounded-3xl overflow-hidden shadow-2xs print-clean-card">
               <div class="p-4 border-b border-[#EEF0F2] flex justify-between items-center">
                 <h4 class="font-black text-sm text-[#111111]">سجل سحوبات الاستوديو (${filteredWithdrawals.length})</h4>
-                <span class="text-xs font-extrabold text-rose-800 bg-rose-50 px-3 py-1 rounded-xl">-${formatEGP(filteredWithdrawals.reduce((s, w) => s + (Number(w.amount) || 0), 0))}</span>
+                <div class="flex items-center gap-2"><button onclick="syncLocalWithdrawalsToCloud()" class="no-print px-3 py-1.5 rounded-full bg-[#F1F3F5] hover:bg-[#E6E9EC] text-[#111111] font-extrabold text-[11px] cursor-pointer">مزامنة سحوبات هذا الجهاز</button><span class="text-xs font-extrabold text-rose-800 bg-rose-50 px-3 py-1 rounded-xl">-${formatEGP(filteredWithdrawals.reduce((s, w) => s + (Number(w.amount) || 0), 0))}</span></div>
               </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-right text-xs">
@@ -2589,17 +3135,18 @@
       e.preventDefault();
       if (!sb) return;
       try {
-        const { error } = await sb.from('general_expenses').insert({
+        const { data, error } = await sb.from('general_expenses').insert({
           project_id: document.getElementById('ge-proj').value,
           category: document.getElementById('ge-cat').value,
           amount: Number(document.getElementById('ge-amount').value),
           description: document.getElementById('ge-desc').value.trim(),
           expense_date: document.getElementById('ge-date').value,
           responsible_person: document.getElementById('ge-person').value.trim()
-        });
+        }).select().single();
         if (error) throw error;
+        await saveExpenseScope(data.id, document.getElementById('ge-scope').value);
         await refreshAllData();
-        showToast('تم حفظ المصروف العام وتحديث الرصيد المتاح.');
+        showToast('تم حفظ المصروف وتحديث الرصيد وحقوق الشركاء.');
       } catch (err) {
         showToast(translateError(err), 'error');
       }
@@ -2824,6 +3371,275 @@
       } catch (err) {
         showToast(translateError(err), 'error');
       }
+    }
+
+    // =========================================================================
+    // 9.5 المخزن والجرد — سجل حركات البواقي والصرف للأقسام
+    // =========================================================================
+    function getWarehouseEntries() {
+      return (STATE.notes || []).map((n) => {
+        const content = String(n.content || '');
+        if (!content.startsWith(WAREHOUSE_NOTE_PREFIX)) return null;
+        try {
+          return { ...JSON.parse(content.slice(WAREHOUSE_NOTE_PREFIX.length)), note_id: n.id, created_at: n.created_at };
+        } catch (_) { return null; }
+      }).filter(Boolean);
+    }
+
+    function getWarehouseBalances() {
+      const map = new Map();
+      getWarehouseEntries().forEach((entry) => {
+        const name = String(entry.material_name || '').trim();
+        const unit = String(entry.unit || 'عدد').trim();
+        if (!name) return;
+        // لا نخلط بضاعة عميل مع بضاعة عميل آخر، حتى يبقى حق كل عميل واضحًا.
+        const isLegacyEntry = !Object.prototype.hasOwnProperty.call(entry, 'owner_project_id') && !Object.prototype.hasOwnProperty.call(entry, 'unit_value');
+        const ownerProjectId = isLegacyEntry ? null : (entry.owner_project_id || null);
+        const unitValue = Number(entry.unit_value) || 0;
+        const key = isLegacyEntry
+          ? `${name.toLocaleLowerCase('ar-EG')}|${unit}|legacy`
+          : `${name.toLocaleLowerCase('ar-EG')}|${unit}|${ownerProjectId || ''}|${unitValue}`;
+        if (!map.has(key)) map.set(key, {
+          key, material_name: name, unit, quantity: 0, entries: [],
+          owner_project_id: ownerProjectId || null,
+          unit_value: unitValue,
+          owner_credit: Boolean(entry.owner_credit)
+        });
+        const item = map.get(key);
+        item.quantity += entry.kind === 'out' ? -Math.abs(Number(entry.quantity) || 0) : Math.abs(Number(entry.quantity) || 0);
+        item.owner_credit = item.owner_credit || Boolean(entry.owner_credit);
+        item.entries.push(entry);
+      });
+      return Array.from(map.values()).sort((a, b) => a.material_name.localeCompare(b.material_name, 'ar'));
+    }
+
+    function getWarehouseOwnerName(entryOrItem, allowed = STATE.projects) {
+      const ownerId = entryOrItem?.owner_project_id || (entryOrItem?.kind === 'in' ? entryOrItem?.project_id : null);
+      const project = (allowed || []).find((p) => p.id === ownerId);
+      return project ? `${project.client_name || 'عميل'} — ${project.name}` : 'بضاعة عامة / غير مرتبطة بعميل';
+    }
+
+    function getWarehouseClientCredit() {
+      return getWarehouseEntries()
+        .filter((entry) => entry.kind === 'in' && entry.owner_credit)
+        .reduce((sum, entry) => sum + Math.abs(Number(entry.quantity) || 0) * (Number(entry.unit_value) || 0), 0);
+    }
+
+    function warehouseUnitOptions(selected = 'عدد') {
+      return ['عدد', 'شيكارة', 'متر', 'متر²', 'متر³', 'لوح', 'كرتونة', 'لفة', 'جالون', 'كيلو', 'طن']
+        .map((u) => `<option value="${u}" ${u === selected ? 'selected' : ''}>${u}</option>`).join('');
+    }
+
+    function renderWarehouseView(allowed) {
+      const allBalances = getWarehouseBalances();
+      const query = String(STATE.warehouseSearch || '').trim().toLocaleLowerCase('ar-EG');
+      const matches = (text) => String(text || '').toLocaleLowerCase('ar-EG').includes(query);
+      const balances = allBalances.filter((item) => !query || item.entries.some((e) =>
+        matches(item.material_name) || matches(item.unit) || matches(e.source) || matches(e.section) || matches(e.notes) ||
+        matches(getWarehouseOwnerName(e, allowed)) || matches(allowed.find((p) => p.id === (e.target_project_id || e.project_id))?.name)
+      ));
+      const available = allBalances.filter((i) => i.quantity > 0);
+      const totalUnits = allBalances.reduce((sum, i) => sum + Math.max(0, i.quantity), 0);
+      const sections = [...new Set([...DEFAULT_BOQ_11, ...STATE.items.map((i) => i.title).filter(Boolean)])];
+      const recent = getWarehouseEntries().filter((e) => !query ||
+        matches(e.material_name) || matches(e.unit) || matches(e.source) || matches(e.section) || matches(e.notes) ||
+        matches(getWarehouseOwnerName(e, allowed)) || matches(allowed.find((p) => p.id === (e.target_project_id || e.project_id || e.return_project_id))?.name)
+      ).sort((a, b) => String(b.created_at || b.date || '').localeCompare(String(a.created_at || a.date || ''))).slice(0, 18);
+
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+          <div class="bg-[#111111] text-white rounded-3xl p-5 shadow-2xs"><p class="text-xs font-bold text-[#BFD6E8]">أصناف المخزن</p><p class="mt-2 text-3xl font-black">${allBalances.length}</p></div>
+          <div class="bg-[#FFFFFF] border border-[#E8EBEE] rounded-3xl p-5 shadow-2xs"><p class="text-xs font-bold text-[#6B7280]">إجمالي الرصيد المتاح</p><p class="mt-2 text-3xl font-black text-[#2F6FA3]">${Number(totalUnits.toFixed(2))}</p></div>
+          <div class="bg-[#FFFFFF] border border-[#E8EBEE] rounded-3xl p-5 shadow-2xs"><p class="text-xs font-bold text-[#6B7280]">أصناف تحت الصفر</p><p class="mt-2 text-3xl font-black text-rose-700">${allBalances.filter((i) => i.quantity < 0).length}</p></div>
+          <div class="bg-amber-50 border border-amber-200 rounded-3xl p-5 shadow-2xs"><p class="text-xs font-bold text-amber-900">قيمة بضاعة مستحقة للعملاء</p><p class="mt-2 text-2xl font-black text-amber-900">${formatEGP(getWarehouseClientCredit())}</p></div>
+        </div>
+
+        <div class="bg-[#FFFFFF] border border-[#E8EBEE] rounded-3xl p-4 sm:p-5 shadow-2xs">
+          <label class="block text-sm font-black text-[#111111] mb-2">بحث شامل داخل المخزن</label>
+          <input type="search" value="${escHtml(STATE.warehouseSearch)}" oninput="onWarehouseSearch(this)" placeholder="ابحث باسم الصنف، المشروع، القسم، المصدر أو أي ملاحظة..." class="w-full px-4 py-3 rounded-3xl bg-[#F1F3F5] border border-[#E8EBEE] text-[#111111] font-semibold" />
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <form onsubmit="submitWarehouseReceipt(event)" class="bg-[#FFFFFF] border border-[#E8EBEE] rounded-3xl p-5 space-y-3 shadow-2xs">
+            <div><h3 class="font-black text-base text-[#111111]">استلام بضاعة عميل إلى المخزن</h3><p class="text-xs text-[#6B7280] font-semibold mt-1">تظل البضاعة مسجلة باسم عميلها؛ ويمكن تسوية قيمتها معه عند الحاجة.</p></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-xs font-extrabold mb-1">اسم الصنف *</label><input id="wh-in-name" required placeholder="مثال: سلك كهرباء 2.5 مم" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] font-semibold" /></div><div><label class="block text-xs font-extrabold mb-1">مالك البضاعة / المشروع المصدر</label><select id="wh-in-project" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] font-bold"><option value="">بضاعة عامة / غير مرتبطة بمشروع</option>${allowed.map((p) => `<option value="${p.id}">${escHtml(p.client_name || 'عميل')} — ${escHtml(p.name)}</option>`).join('')}</select></div></div>
+            <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-extrabold mb-1">الكمية *</label><input id="wh-in-qty" type="number" required min="0.01" step="0.01" value="1" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] font-semibold" /></div><div><label class="block text-xs font-extrabold mb-1">الوحدة</label><select id="wh-in-unit" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] font-bold">${warehouseUnitOptions()}</select></div></div>
+            <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-extrabold mb-1">قيمة الوحدة (ج.م)</label><input id="wh-in-value" type="number" min="0" step="0.01" value="0" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] font-semibold" /></div><label class="flex items-center gap-2 p-3 rounded-3xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-900 cursor-pointer"><input id="wh-in-credit" type="checkbox" class="accent-[#111111]" />تُسجل قيمتها مستحقة للعميل</label></div>
+            <div><label class="block text-xs font-extrabold mb-1">ملاحظات</label><input id="wh-in-notes" placeholder="حالة البضاعة أو مكانها بالمخزن..." class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] font-semibold" /></div>
+            <button type="submit" class="w-full py-2.5 rounded-full bg-[#111111] text-white font-extrabold cursor-pointer">إضافة إلى رصيد المخزن</button>
+          </form>
+
+          <form onsubmit="submitWarehouseIssue(event)" class="bg-[#FFFFFF] border border-[#E8EBEE] rounded-3xl p-5 space-y-3 shadow-2xs">
+            <div><h3 class="font-black text-base text-[#111111]">صرف بضاعة إلى مشروع أو قسم</h3><p class="text-xs text-[#6B7280] font-semibold mt-1">عند اختيار بند مستلم تُحمّل قيمة البضاعة على خامات هذا البند تلقائيًا.</p></div>
+            <div><label class="block text-xs font-extrabold mb-1">الصنف المتاح *</label><select id="wh-out-index" onchange="populateWarehouseIssueValue()" required class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] font-bold"><option value="">اختر صنفًا من المخزن</option>${available.map((item, idx) => `<option value="${idx}">${escHtml(item.material_name)} — المتاح: ${Number(item.quantity.toFixed(2))} ${escHtml(item.unit)} — المالك: ${escHtml(getWarehouseOwnerName(item, allowed))}</option>`).join('')}</select></div>
+            <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-extrabold mb-1">الكمية *</label><input id="wh-out-qty" type="number" required min="0.01" step="0.01" value="1" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] font-semibold" /></div><div><label class="block text-xs font-extrabold mb-1">القسم المستلم *</label><select id="wh-out-section" required class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] font-bold">${sections.map((s) => `<option value="${escHtml(s)}">${escHtml(s)}</option>`).join('')}</select></div></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-xs font-extrabold mb-1">المشروع المستلم</label><select id="wh-out-project" onchange="syncWarehouseIssueItems()" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] font-bold"><option value="">صرف داخلي / بدون مشروع</option>${allowed.map((p) => `<option value="${p.id}">${escHtml(p.name)}</option>`).join('')}</select></div><div><label class="block text-xs font-extrabold mb-1">البند المستلم (لتحميل القيمة)</label><select id="wh-out-item" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] font-bold"><option value="">اختر المشروع أولًا أو اتركه صرفًا داخليًا</option></select></div></div>
+            <div><label class="block text-xs font-extrabold mb-1">سعر الوحدة المحمّل على البند (ج.م)</label><input id="wh-out-value" type="number" min="0" step="0.01" value="0" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] font-semibold" /></div>
+            <div><label class="block text-xs font-extrabold mb-1">ملاحظات الصرف</label><input id="wh-out-notes" placeholder="اسم المستلم أو رقم إذن الصرف..." class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] font-semibold" /></div>
+            <button type="submit" class="w-full py-2.5 rounded-full bg-[#2F6FA3] text-white font-extrabold cursor-pointer">صرف من المخزن</button>
+          </form>
+        </div>
+
+        <form onsubmit="submitWarehouseReturn(event)" class="bg-[#FFFFFF] border border-[#E8EBEE] rounded-3xl p-5 space-y-3 shadow-2xs">
+          <div><h3 class="font-black text-base text-[#111111]">مرتجع مشروع إلى المخزن</h3><p class="text-xs text-[#6B7280] font-semibold mt-1">للبضاعة التي صُرفت إلى مشروع ثم لم تُستخدم؛ تعود للمخزن بنفس المالك والقيمة ولا تسجل تكلفة جديدة.</p></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-xs font-extrabold mb-1">الصنف المرتجع *</label><select id="wh-return-index" required class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] font-bold"><option value="">اختر الصنف الذي صُرف سابقًا</option>${allBalances.map((item, idx) => `<option value="${idx}">${escHtml(item.material_name)} — المالك: ${escHtml(getWarehouseOwnerName(item, allowed))}</option>`).join('')}</select></div><div><label class="block text-xs font-extrabold mb-1">المشروع الذي يعيد البضاعة</label><select id="wh-return-project" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] font-bold"><option value="">اختر المشروع</option>${allowed.map((p) => `<option value="${p.id}">${escHtml(p.name)}</option>`).join('')}</select></div></div>
+          <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-extrabold mb-1">الكمية المرتجعة *</label><input id="wh-return-qty" type="number" required min="0.01" step="0.01" value="1" class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] font-semibold" /></div><div><label class="block text-xs font-extrabold mb-1">ملاحظات المرتجع</label><input id="wh-return-notes" placeholder="غير مستخدم / بحالة سليمة..." class="w-full px-3.5 py-2.5 rounded-3xl bg-white border border-[#E8EBEE] font-semibold" /></div></div>
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-[#3A6B4C] text-white font-extrabold cursor-pointer">إرجاع إلى المخزن</button>
+        </form>
+
+        <div class="bg-[#FFFFFF] border border-[#E8EBEE] rounded-3xl overflow-hidden shadow-2xs">
+          <div class="p-5 border-b border-[#EEF0F2] flex flex-wrap gap-2 justify-between items-center"><h3 class="font-black text-base">جرد المخزن حسب المالك</h3><span class="text-xs font-extrabold text-[#6B7280]">${balances.length} صنف مطابق</span></div>
+          <div class="overflow-x-auto"><table class="w-full text-right text-xs"><thead class="bg-[#F1F3F5] text-[#4A4F57] font-extrabold"><tr><th class="p-3.5">الصنف</th><th class="p-3.5">المالك</th><th class="p-3.5">الرصيد</th><th class="p-3.5">قيمة الوحدة</th><th class="p-3.5">آخر حركة</th></tr></thead><tbody class="divide-y divide-[#EEF0F2]">${balances.length ? balances.map((item) => { const last = item.entries.slice().sort((a,b) => String(b.created_at || b.date || '').localeCompare(String(a.created_at || a.date || '')))[0]; return `<tr><td class="p-3.5 font-extrabold text-[#111111]">${escHtml(item.material_name)}<span class="block text-[#6B7280] font-semibold mt-1">${escHtml(item.unit)}</span></td><td class="p-3.5 text-[#4A4F57] font-bold">${escHtml(getWarehouseOwnerName(item, allowed))}${item.owner_credit ? '<span class="block text-amber-800 text-[11px] mt-1">قيمة مستحقة للعميل</span>' : ''}</td><td class="p-3.5 font-black ${item.quantity < 0 ? 'text-rose-700' : 'text-[#2F6FA3]'}">${Number(item.quantity.toFixed(2))}</td><td class="p-3.5 font-extrabold">${formatEGP(item.unit_value || 0)}</td><td class="p-3.5 text-[#6B7280]">${last?.kind === 'out' ? `صرف إلى ${escHtml(last.section || 'قسم')}` : last?.kind === 'return' ? `مرتجع من ${escHtml(allowed.find((p) => p.id === last?.return_project_id)?.name || 'مشروع')}` : 'استلام إلى المخزن'}</td></tr>`; }).join('') : '<tr><td colspan="5" class="p-10 text-center text-[#6B7280] font-bold">لا توجد أصناف مطابقة داخل المخزن.</td></tr>'}</tbody></table></div>
+        </div>
+
+        <div class="bg-[#FFFFFF] border border-[#E8EBEE] rounded-3xl overflow-hidden shadow-2xs"><div class="p-5 border-b border-[#EEF0F2]"><h3 class="font-black text-base">آخر حركات المخزن</h3></div><div class="overflow-x-auto"><table class="w-full text-right text-xs"><thead class="bg-[#F1F3F5] text-[#4A4F57] font-extrabold"><tr><th class="p-3.5">التاريخ</th><th class="p-3.5">الحركة</th><th class="p-3.5">الصنف</th><th class="p-3.5">الكمية</th><th class="p-3.5">الجهة</th><th class="p-3.5">ملاحظات</th></tr></thead><tbody class="divide-y divide-[#EEF0F2]">${recent.length ? recent.map((e) => `<tr><td class="p-3.5 text-[#6B7280]">${escHtml(e.date || String(e.created_at || '').slice(0,10) || '-')}</td><td class="p-3.5 font-extrabold ${e.kind === 'out' ? 'text-[#2F6FA3]' : 'text-[#3A6B4C]'}">${e.kind === 'out' ? 'صرف وتحميل' : e.kind === 'return' ? 'مرتجع للمخزن' : 'استلام بضاعة'}</td><td class="p-3.5 font-extrabold">${escHtml(e.material_name)}</td><td class="p-3.5">${Number(e.quantity || 0)} ${escHtml(e.unit)}</td><td class="p-3.5">${escHtml(e.kind === 'out' ? (allowed.find((p) => p.id === e.target_project_id)?.name || e.section || '-') : e.kind === 'return' ? (allowed.find((p) => p.id === e.return_project_id)?.name || 'مشروع') : getWarehouseOwnerName(e, allowed))}</td><td class="p-3.5 text-[#6B7280]">${escHtml(e.notes || '-')}</td></tr>`).join('') : '<tr><td colspan="6" class="p-10 text-center text-[#6B7280] font-bold">لا توجد حركات مخزن حتى الآن.</td></tr>'}</tbody></table></div></div>
+      `;
+    }
+
+    function onWarehouseSearch(el) {
+      STATE.warehouseSearch = el.value;
+      renderCurrentView();
+      const input = document.querySelector('#main-content input[oninput="onWarehouseSearch(this)"]');
+      if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
+    }
+
+    function syncWarehouseIssueItems() {
+      const projectId = document.getElementById('wh-out-project')?.value || '';
+      const itemSelect = document.getElementById('wh-out-item');
+      if (!itemSelect) return;
+      const items = STATE.items.filter((item) => item.project_id === projectId);
+      itemSelect.innerHTML = projectId
+        ? `<option value="">اختر بندًا لتحميل القيمة عليه</option>${items.map((item) => `<option value="${item.id}">${escHtml(item.title)}</option>`).join('')}`
+        : '<option value="">اختر المشروع أولًا أو اتركه صرفًا داخليًا</option>';
+    }
+
+    function populateWarehouseIssueValue() {
+      const available = getWarehouseBalances().filter((item) => item.quantity > 0);
+      const selected = available[Number(document.getElementById('wh-out-index')?.value)];
+      const input = document.getElementById('wh-out-value');
+      if (selected && input) input.value = Number(selected.unit_value || 0);
+    }
+
+    function createWarehouseEntryId() {
+      return `wh_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function getReturnableWarehouseQuantity(item, projectId) {
+      const issued = (item?.entries || []).filter((entry) => entry.kind === 'out' && (entry.target_project_id || entry.project_id) === projectId)
+        .reduce((sum, entry) => sum + Math.abs(Number(entry.quantity) || 0), 0);
+      const returned = (item?.entries || []).filter((entry) => entry.kind === 'return' && entry.return_project_id === projectId)
+        .reduce((sum, entry) => sum + Math.abs(Number(entry.quantity) || 0), 0);
+      return Math.max(0, issued - returned);
+    }
+
+    async function saveWarehouseEntry(entry) {
+      if (!sb) return false;
+      const record = { id: entry.id || createWarehouseEntryId(), date: todayLocal(), ...entry };
+      const content = WAREHOUSE_NOTE_PREFIX + JSON.stringify(record);
+      const { error } = await sb.from('quick_notes').insert({ user_id: STATE.session?.user?.id, content });
+      if (error) throw error;
+      return record;
+    }
+
+    async function submitWarehouseReceipt(e) {
+      e.preventDefault();
+      try {
+        const ownerProjectId = document.getElementById('wh-in-project').value || null;
+        await saveWarehouseEntry({
+          kind: 'in', material_name: document.getElementById('wh-in-name').value.trim(),
+          quantity: Number(document.getElementById('wh-in-qty').value), unit: document.getElementById('wh-in-unit').value,
+          project_id: ownerProjectId, owner_project_id: ownerProjectId, unit_value: Number(document.getElementById('wh-in-value').value) || 0,
+          owner_credit: document.getElementById('wh-in-credit').checked, source: 'بضاعة عميل / بواقي شغل',
+          notes: document.getElementById('wh-in-notes').value.trim()
+        });
+        await refreshAllData();
+        showToast('تمت إضافة البضاعة إلى المخزن وحفظ مالكها وقيمتها.');
+      } catch (err) { showToast(translateError(err), 'error'); }
+    }
+
+    async function submitWarehouseIssue(e) {
+      e.preventDefault();
+      const available = getWarehouseBalances().filter((i) => i.quantity > 0);
+      const item = available[Number(document.getElementById('wh-out-index').value)];
+      const quantity = Number(document.getElementById('wh-out-qty').value) || 0;
+      if (!item || quantity <= 0) return showToast('اختر صنفًا وكمية صحيحة.', 'error');
+      if (quantity > item.quantity) return showToast(`الكمية المطلوبة أكبر من المتاح (${Number(item.quantity.toFixed(2))} ${item.unit}).`, 'error');
+      const targetProjectId = document.getElementById('wh-out-project').value || null;
+      const targetItemId = document.getElementById('wh-out-item').value || null;
+      const unitValue = Number(document.getElementById('wh-out-value').value) || 0;
+      const targetItem = targetItemId ? STATE.items.find((entry) => entry.id === targetItemId) : null;
+      if (targetItemId && (!targetProjectId || !targetItem || targetItem.project_id !== targetProjectId)) return showToast('اختر بندًا تابعًا للمشروع المستلم.', 'error');
+      const warehouseEntryId = createWarehouseEntryId();
+      let costTransactionId = null;
+      try {
+        if (targetItem) {
+          const totalValue = quantity * unitValue;
+          const { data: costTx, error: txError } = await sb.from('item_cost_transactions').insert({
+            project_id: targetProjectId, item_id: targetItem.id, cost_type: 'materials', amount: totalValue,
+            transaction_date: todayLocal(), created_by: STATE.session?.user?.id || null,
+            description: `[WAREHOUSE:${warehouseEntryId}] ${item.material_name} — ${quantity} ${item.unit} من مخزن العميل`
+          }).select().single();
+          if (txError) throw txError;
+          costTransactionId = costTx?.id || null;
+        }
+        await saveWarehouseEntry({
+          id: warehouseEntryId, kind: 'out', material_name: item.material_name, quantity, unit: item.unit,
+          project_id: targetProjectId, target_project_id: targetProjectId, target_item_id: targetItemId,
+          owner_project_id: item.owner_project_id, unit_value: unitValue, owner_credit: item.owner_credit,
+          cost_transaction_id: costTransactionId, section: document.getElementById('wh-out-section').value,
+          source: 'صرف مخزن', notes: document.getElementById('wh-out-notes').value.trim()
+        });
+        if (targetItem) await recalculateItemTotals(targetItem.id);
+        await refreshAllData();
+        showToast(targetItem ? 'تم الصرف وتحميل قيمة البضاعة على خامات البند.' : 'تم صرف البضاعة وتحديث جرد المخزن.');
+      } catch (err) {
+        if (costTransactionId) await sb.from('item_cost_transactions').delete().eq('id', costTransactionId);
+        showToast(translateError(err), 'error');
+      }
+    }
+
+    async function submitWarehouseReturn(e) {
+      e.preventDefault();
+      const allBalances = getWarehouseBalances();
+      const item = allBalances[Number(document.getElementById('wh-return-index').value)];
+      const projectId = document.getElementById('wh-return-project').value || null;
+      const quantity = Number(document.getElementById('wh-return-qty').value) || 0;
+      if (!item || !projectId || quantity <= 0) return showToast('اختر الصنف والمشروع والكمية المرتجعة.', 'error');
+      const returnable = getReturnableWarehouseQuantity(item, projectId);
+      if (quantity > returnable) return showToast(`الكمية أكبر من المتاح إرجاعه لهذا المشروع (${Number(returnable.toFixed(2))} ${item.unit}).`, 'error');
+      try {
+        let remaining = quantity;
+        const issuedRows = item.entries.filter((entry) => entry.kind === 'out' && (entry.target_project_id || entry.project_id) === projectId)
+          .sort((a, b) => String(b.created_at || b.date || '').localeCompare(String(a.created_at || a.date || '')));
+        for (const issued of issuedRows) {
+          if (remaining <= 0) break;
+          const alreadyReturned = item.entries.filter((entry) => entry.kind === 'return' && entry.return_of === issued.id)
+            .reduce((sum, entry) => sum + Math.abs(Number(entry.quantity) || 0), 0);
+          const canReturn = Math.max(0, Math.abs(Number(issued.quantity) || 0) - alreadyReturned);
+          const take = Math.min(remaining, canReturn);
+          if (!take) continue;
+          if (issued.cost_transaction_id) {
+            const tx = STATE.transactions.find((entry) => entry.id === issued.cost_transaction_id);
+            if (tx) {
+              const nextAmount = (Number(tx.amount) || 0) - take * (Number(issued.unit_value) || 0);
+              const { error: txError } = nextAmount <= 0.00001
+                ? await sb.from('item_cost_transactions').delete().eq('id', tx.id)
+                : await sb.from('item_cost_transactions').update({ amount: nextAmount }).eq('id', tx.id);
+              if (txError) throw txError;
+              await recalculateItemTotals(tx.item_id);
+            }
+          }
+          await saveWarehouseEntry({
+            kind: 'return', material_name: item.material_name, quantity: take, unit: item.unit,
+            owner_project_id: item.owner_project_id, unit_value: Number(issued.unit_value) || item.unit_value,
+            owner_credit: item.owner_credit, return_project_id: projectId, return_of: issued.id,
+            source: 'مرتجع مشروع', notes: document.getElementById('wh-return-notes').value.trim()
+          });
+          remaining -= take;
+        }
+        await refreshAllData();
+        showToast('تم إرجاع البضاعة للمخزن وعكس تكلفتها من البند عند وجودها.');
+      } catch (err) { showToast(translateError(err), 'error'); }
     }
 
     // =========================================================================
@@ -3305,7 +4121,7 @@
               <button type="submit" class="px-5 py-2.5 rounded-full bg-[#111111] hover:bg-[#2B2B2B] text-white font-extrabold cursor-pointer">حفظ</button>
             </form>
             <div class="space-y-2 max-h-56 overflow-y-auto">
-              ${STATE.notes.filter((n) => !String(n.content || '').startsWith('[STUDIO_WD]')).map((n) => `
+              ${STATE.notes.filter((n) => !String(n.content || '').startsWith('[STUDIO_WD]') && !String(n.content || '').startsWith(WAREHOUSE_NOTE_PREFIX) && !String(n.content || '').startsWith(STUDIO_SHARES_NOTE_PREFIX) && !String(n.content || '').startsWith(EXPENSE_SCOPE_NOTE_PREFIX)).map((n) => `
                 <div class="p-3 rounded-3xl bg-[#F1F3F5]/70 border border-[#E8EBEE] font-bold text-[#111111]">${n.content}</div>
               `).join('')}
             </div>
@@ -3400,6 +4216,33 @@
       return null;
     }
 
+    async function renderClientInquiries(main) {
+      if (STATE.session?.user?.id !== '04408dcb-d9b6-4c51-9ee0-d4a5bec202f7') { main.textContent = 'غير مصرح'; return; }
+      main.innerHTML = '<div class="bg-white rounded-3xl p-6"><h2 class="font-black text-xl">طلبات العملاء</h2><p class="mt-2">جاري تحميل الطلبات...</p></div>';
+      const { data, error } = await sb.from('client_inquiries').select('*').order('created_at', { ascending: false });
+      if (STATE.activeTab !== 'inquiries') return;
+      const escapeText = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const link = location.href.split('#')[0].split('?')[0] + '?client=1';
+      main.innerHTML = `<div class="bg-white rounded-3xl p-6 space-y-5"><h2 class="font-black text-xl">طلبات العملاء</h2><p>رابط الاستبيان: <a class="text-blue-700 underline break-all" href="${escapeText(link)}" target="_blank" rel="noopener">${escapeText(link)}</a></p>${error ? '<p>تعذر تحميل الطلبات. حاول التحديث.</p>' : !data.length ? '<p>لا توجد طلبات حتى الآن.</p>' : data.map(x => `<article class="border rounded-2xl p-4 space-y-2"><strong>${escapeText(x.name)}</strong><p>الهاتف: ${escapeText(x.phone)}</p><p>نوع المشروع: ${escapeText(x.project_type)} — ${escapeText(x.location)}</p><p>الميزانية المبدئية: ${x.budget == null ? 'غير محددة' : escapeText(x.budget) + ' ج.م'}</p><p style="white-space:pre-wrap">${escapeText(x.details)}</p><small>${escapeText(new Date(x.created_at).toLocaleString('ar-EG'))}</small></article>`).join('')}</div>`;
+    }
+
+    if (new URLSearchParams(location.search).get('client') === '1') {
+      document.body.innerHTML = `<main dir="rtl" style="max-width:640px;margin:40px auto;padding:24px;font-family:Arial,sans-serif"><h1>احكيلنا عن مشروعك</h1><p>املأ البيانات وسيتواصل معك فريق Steel Studio.</p><form id="client-inquiry-form" style="display:grid;gap:14px"><label>الاسم <input required name="name" minlength="2" maxlength="120"></label><label>رقم الهاتف <input required name="phone" type="tel" minlength="5" maxlength="40"></label><label>نوع المشروع <input required name="project_type" minlength="2" maxlength="120" placeholder="شقة، فيلا، مكتب..."></label><label>مكان المشروع <input required name="location" minlength="2" maxlength="200"></label><label>تفاصيل المشروع واحتياجاتك <textarea required name="details" minlength="5" maxlength="4000" rows="5"></textarea></label><label>الميزانية المبدئية بالجنيه (اختياري) <input name="budget" type="number" min="0" max="999999999999"></label><button type="submit">إرسال الطلب</button><p id="client-inquiry-status" role="status"></p></form></main><style>#client-inquiry-form input,#client-inquiry-form textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border:1px solid #ccc;border-radius:10px}#client-inquiry-form button{background:#111;color:white;border:0;border-radius:10px;padding:14px;font-weight:bold;cursor:pointer}</style>`;
+      document.getElementById('client-inquiry-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget, button = form.querySelector('button'), status = document.getElementById('client-inquiry-status');
+        const values = new FormData(form);
+        button.disabled = true; status.textContent = 'جاري إرسال الطلب...';
+        try {
+          if (!sb) throw new Error('الاتصال غير متاح');
+          const { error } = await sb.from('client_inquiries').insert({ name: values.get('name').trim(), phone: values.get('phone').trim(), project_type: values.get('project_type').trim(), location: values.get('location').trim(), details: values.get('details').trim(), budget: values.get('budget') === '' ? null : Number(values.get('budget')) });
+          if (error) throw error;
+          form.reset(); status.textContent = 'تم إرسال طلبك بنجاح، سنتواصل معك قريبًا.';
+        } catch (_) { status.textContent = 'تعذر إرسال الطلب. تأكد من الإنترنت وحاول مرة أخرى.'; }
+        finally { button.disabled = false; }
+      });
+    }
+
     async function refreshAllData() {
       if (!sb || !STATE.session?.user) return;
       try {
@@ -3441,6 +4284,10 @@
         if (!fileRes.error && fileRes.data) STATE.files = fileRes.data;
         if (!noteRes.error && noteRes.data) STATE.notes = noteRes.data;
 
+        STATE.cloudWithdrawalIds = (!wdRes.error && Array.isArray(wdRes.data))
+          ? new Set(wdRes.data.map((w) => w.id).filter(Boolean))
+          : new Set();
+
         const localWd = getLocalWithdrawals();
         const cloudNoteWd = (STATE.notes || [])
           .filter((n) => String(n.content || '').startsWith('[STUDIO_WD]'))
@@ -3453,11 +4300,15 @@
           })
           .filter(Boolean);
 
+        // عند نجاح تحميل الجدول، السحابة هي مصدر الحقيقة الوحيد. لا نخلط أي
+        // سجلات محلية قديمة بها حتى لا يختلف الرصيد بين جهاز وآخر.
+        // نستخدم النسخ الاحتياطية فقط عند تعذر الوصول للجدول أصلًا.
         const mergedMap = new Map();
-        localWd.forEach((w) => { if (w?.id) mergedMap.set(w.id, w); });
-        cloudNoteWd.forEach((w) => { if (w?.id) mergedMap.set(w.id, w); });
         if (!wdRes.error && Array.isArray(wdRes.data)) {
           wdRes.data.forEach((w) => { if (w?.id) mergedMap.set(w.id, w); });
+        } else {
+          cloudNoteWd.forEach((w) => { if (w?.id) mergedMap.set(w.id, w); });
+          localWd.forEach((w) => { if (w?.id && !mergedMap.has(w.id)) mergedMap.set(w.id, w); });
         }
 
         const mergedWd = Array.from(mergedMap.values());
@@ -3485,6 +4336,7 @@
       showToast('تم تسجيل الخروج بنجاح.');
     }
 
+    if (new URLSearchParams(location.search).get('client') !== '1') {
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!sb) {
@@ -3545,6 +4397,7 @@
         showLoginScreen();
       }
     })();
+    }
   </script>
 </body>
 </html>
